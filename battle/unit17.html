@@ -14,35 +14,2825 @@
     />
     <meta name="theme-color" content="#c03a0a" />
     <title>Unit 17</title>
-    <link rel="stylesheet" href="kinder.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ============================================================
+   Unit 17 - phonics boss battle (all styles inline)
+   ============================================================ */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+      :root {
+        --font-chalk:
+          "Fredoka", "Chalkboard SE", "Hiragino Maru Gothic ProN",
+          "Comic Sans MS", sans-serif;
+        --font-jp:
+          "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        --bg1: #c03a0a;
+        --bg2: #e85a1a;
+        --bg3: #d6303f;
+        --orange: #ff9a1f;
+        --orange-dk: #e8730c;
+        --yellow: #ffe066;
+        --panel: #fff8ee;
+        --yellow-btn: #ffd600;
+        --heading: #e8730c;
+        --correct: #38a446;
+        --wrong: #e6483a;
+      }
+      html,
+      body {
+        width: 100%;
+        min-height: 100%;
+        overflow-x: hidden;
+      }
+      html {
+        background-color: var(--bg1);
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        top: -150px;
+        bottom: -150px;
+        left: 0;
+        right: 0;
+        background: radial-gradient(
+          circle at 50% 0%,
+          var(--bg3) 0%,
+          var(--bg2) 40%,
+          var(--bg1) 100%
+        );
+        z-index: -1;
+        pointer-events: none;
+      }
+      body {
+        font-family: var(--font-jp);
+        background: transparent;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: calc(20px + env(safe-area-inset-top, 0px)) 14px 60px;
+      }
+      h1.page-title {
+        font-family: var(--font-chalk);
+        color: var(--orange);
+        text-shadow:
+          0 3px 0 #7a2f00,
+          0 0 24px rgba(255, 154, 31, 0.5);
+        text-align: center;
+        font-size: clamp(1.6rem, 7vw, 2.6rem);
+        margin-bottom: 18px;
+        position: relative;
+        z-index: 1;
+      }
+      .back-btn {
+        position: fixed;
+        top: calc(10px + env(safe-area-inset-top, 0px));
+        left: 16px;
+        font-family: var(--font-chalk);
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: #fff;
+        background: var(--orange-dk);
+        border: none;
+        border-radius: 999px;
+        padding: 8px 16px;
+        text-decoration: none;
+        z-index: 10;
+        box-shadow: 0 3px 0 #7a2f00;
+        transition: transform 0.08s ease;
+      }
+      .back-btn:active {
+        transform: translateY(2px);
+        box-shadow: none;
+      }
+      @media (max-width: 480px) {
+        .back-btn {
+          top: calc(10px + env(safe-area-inset-top, 0px));
+          left: 10px;
+          padding: 6px 12px;
+          font-size: 0.85rem;
+        }
+      }
+
+      /* ---------- night sky decorations ---------- */
+      .moon {
+        position: fixed;
+        top: calc(env(safe-area-inset-top, 0px) + 64px);
+        right: 4vmin;
+        width: 14vmin;
+        height: 14vmin;
+        max-width: 100px;
+        max-height: 100px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #fffbe0, #ffe58a 70%);
+        box-shadow: 0 0 40px 12px rgba(255, 229, 138, 0.35);
+        opacity: 0.9;
+        z-index: 0;
+        pointer-events: none;
+      }
+      .sky-star {
+        position: fixed;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #fff;
+        opacity: 0.7;
+        animation: twinkle 3s infinite ease-in-out;
+        z-index: 0;
+        pointer-events: none;
+      }
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.2;
+          transform: scale(0.8);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.3);
+        }
+      }
+      .bat {
+        position: fixed;
+        font-size: clamp(20px, 4vmin, 38px);
+        z-index: 0;
+        opacity: 0.8;
+        animation: fly 14s linear infinite;
+        pointer-events: none;
+      }
+      @keyframes fly {
+        0% {
+          transform: translate(-10vw, 0) rotate(-5deg);
+        }
+        25% {
+          transform: translate(25vw, -4vh) rotate(5deg);
+        }
+        50% {
+          transform: translate(55vw, 3vh) rotate(-5deg);
+        }
+        75% {
+          transform: translate(85vw, -3vh) rotate(5deg);
+        }
+        100% {
+          transform: translate(115vw, 2vh) rotate(-5deg);
+        }
+      }
+
+      #app {
+        width: 100%;
+        max-width: 640px;
+        background: var(--panel);
+        border-radius: 22px;
+        border: 4px solid #fff;
+        box-shadow:
+          0 8px 0 rgba(0, 0, 0, 0.35),
+          0 14px 26px rgba(0, 0, 0, 0.4);
+        padding: 22px 18px 26px;
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+      }
+      h2.section-title {
+        font-family: var(--font-chalk);
+        color: var(--heading);
+        font-size: clamp(1.2rem, 5vw, 1.7rem);
+        margin-bottom: 14px;
+        border-bottom: 3px dashed #ffd9a0;
+        padding-bottom: 8px;
+      }
+      p.jp {
+        font-size: clamp(1rem, 4vw, 1.15rem);
+        line-height: 1.9;
+        color: #333;
+        margin-bottom: 14px;
+      }
+      .en {
+        color: #1e6fbf;
+        font-family: var(--font-chalk);
+        font-weight: 700;
+      }
+      .center-text {
+        text-align: center;
+      }
+
+      /* ---------- pictures ---------- */
+      .cat-emoji {
+        font-size: 2.6rem;
+        line-height: 1;
+      }
+      .color-swatch {
+        display: inline-block;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 3px solid #333;
+      }
+      .icon-box img,
+      .quiz-icon img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+
+      /* ---------- buttons ---------- */
+      .btn {
+        font-family: var(--font-chalk);
+        font-weight: 700;
+        color: #fff;
+        background: var(--orange-dk);
+        border: 3px solid #7a2f00;
+        border-radius: 12px;
+        cursor: pointer;
+        padding: 12px 18px;
+        font-size: clamp(1rem, 4.5vw, 1.2rem);
+        width: 100%;
+        display: block;
+        text-align: center;
+        box-shadow: 0 4px 0 #7a2f00;
+        transition:
+          transform 0.08s ease,
+          background 0.15s ease,
+          box-shadow 0.08s ease;
+      }
+      .btn:active {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 #7a2f00;
+        background: #cc6209;
+      }
+      .btn[disabled] {
+        background: #ddd;
+        color: #888;
+        border-color: #999;
+        box-shadow: 0 4px 0 #999;
+        cursor: default;
+      }
+      .btn-primary {
+        max-width: 300px;
+        margin: 8px auto 0;
+      }
+      .btn small {
+        display: block;
+        font-family: var(--font-jp);
+        font-size: 0.75em;
+        font-weight: 400;
+        opacity: 0.85;
+      }
+      .btn-row {
+        display: flex;
+        justify-content: center;
+        margin-top: 18px;
+      }
+      .btn-big {
+        background: var(--bg3);
+        border-color: var(--bg1);
+        box-shadow: 0 4px 0 var(--bg1);
+        color: #fff;
+        animation: pulseBtn 1.1s ease-in-out infinite;
+      }
+      .btn-big:active {
+        background: var(--bg2);
+        box-shadow: 0 1px 0 var(--bg1);
+      }
+      @keyframes pulseBtn {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.06);
+        }
+      }
+
+      /* ---------- story screen ---------- */
+      .story {
+        background: linear-gradient(
+          180deg,
+          #5a0f1a 0%,
+          #c03a0a 55%,
+          #e85a1a 100%
+        );
+        margin: -22px -18px -26px;
+        padding: 22px 18px 26px;
+        color: #fff;
+        text-align: center;
+        position: relative;
+        min-height: 480px;
+      }
+      .story .leaf {
+        position: absolute;
+        font-size: 2.4rem;
+        opacity: 0.7;
+        animation: sway 4s ease-in-out infinite;
+      }
+      @keyframes sway {
+        0%,
+        100% {
+          transform: rotate(-8deg);
+        }
+        50% {
+          transform: rotate(8deg);
+        }
+      }
+      .story-title {
+        font-family: var(--font-chalk);
+        color: var(--orange);
+        font-size: clamp(1.4rem, 6vw, 2rem);
+        text-shadow:
+          0 3px 0 #7a2f00,
+          0 0 18px rgba(255, 154, 31, 0.5);
+        margin-bottom: 10px;
+        position: relative;
+      }
+      .shadow-monster {
+        height: clamp(120px, 34vw, 190px);
+        margin: 6px auto 4px;
+        display: block;
+        filter: brightness(0) drop-shadow(0 0 10px #ff3b3b);
+        animation: shadowShake 0.35s linear infinite;
+        position: relative;
+      }
+      @keyframes shadowShake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-3px);
+        }
+        75% {
+          transform: translateX(3px);
+        }
+      }
+      .story-heroes {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        margin-bottom: 8px;
+        position: relative;
+      }
+      .story-heroes img {
+        height: clamp(70px, 20vw, 100px);
+        animation: nervous 0.6s ease-in-out infinite;
+      }
+      .story-heroes img:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      @keyframes nervous {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-5px);
+        }
+      }
+      .dialogue {
+        background: rgba(255, 248, 238, 0.96);
+        color: #333;
+        border: 4px solid var(--orange);
+        border-radius: 18px;
+        padding: 14px 16px;
+        text-align: left;
+        position: relative;
+        margin-bottom: 14px;
+      }
+      .dialogue p {
+        font-size: clamp(1rem, 4vw, 1.15rem);
+        line-height: 1.9;
+        opacity: 0;
+        animation: fadeUp 0.6s ease forwards;
+      }
+      .dialogue p.hot {
+        font-weight: 700;
+        color: #d4380d;
+      }
+      .dialogue p.note {
+        font-weight: 700;
+        color: #1e6fbf;
+        border-top: 2px dashed #ccc;
+        margin-top: 8px;
+        padding-top: 8px;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .story .btn-row {
+        opacity: 0;
+        animation: fadeUp 0.6s ease forwards;
+        position: relative;
+      }
+
+      /* ---------- study screen ---------- */
+      .help-bubble {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #fff3e0;
+        border: 3px solid var(--bg3);
+        border-radius: 16px;
+        padding: 8px 12px;
+        margin-bottom: 14px;
+      }
+      .help-bubble img {
+        height: 54px;
+      }
+      .help-bubble .txt {
+        font-size: 0.95rem;
+        line-height: 1.5;
+        color: #333;
+        flex: 1;
+      }
+      .gem-counter {
+        text-align: center;
+        font-family: var(--font-chalk);
+        font-size: 1.1rem;
+        color: var(--bg3);
+        margin: 6px 0 12px;
+      }
+      .gem-bar {
+        height: 14px;
+        border: 3px solid #333;
+        border-radius: 999px;
+        background: #eee;
+        overflow: hidden;
+        margin: 0 auto 10px;
+        max-width: 320px;
+      }
+      .gem-bar div {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--yellow), var(--orange-dk));
+        transition: width 0.3s ease;
+      }
+      .vocab-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 16px 0 22px;
+      }
+      .vocab-card {
+        border: 3px solid #333;
+        border-radius: 14px;
+        overflow: hidden;
+        text-align: center;
+        background: #fff;
+        position: relative;
+        cursor: pointer;
+        transition: transform 0.1s ease;
+      }
+      .vocab-card:active {
+        transform: scale(0.94);
+      }
+      .vocab-card.got {
+        border-color: var(--orange-dk);
+        box-shadow: 0 0 0 3px #ffd9a0;
+      }
+      .star {
+        position: absolute;
+        top: 3px;
+        right: 5px;
+        font-size: 1.1rem;
+        display: none;
+      }
+      .got > .star {
+        display: block;
+        animation: starPop 0.4s ease;
+      }
+      @keyframes starPop {
+        0% {
+          transform: scale(0) rotate(-90deg);
+        }
+        70% {
+          transform: scale(1.6) rotate(10deg);
+        }
+        100% {
+          transform: scale(1) rotate(0);
+        }
+      }
+      .icon-box {
+        height: 96px;
+        border-bottom: 3px solid #333;
+        background: #fff3d6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px;
+      }
+      .vocab-card .label {
+        padding: 6px 4px;
+        line-height: 1.3;
+      }
+      .vocab-card .en-word {
+        font-family: var(--font-chalk);
+        font-weight: 700;
+        color: #333;
+        font-size: 1.05rem;
+      }
+
+      /* ---------- battle screen ---------- */
+      .hud {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+      .round-tag {
+        font-family: var(--font-chalk);
+        background: var(--bg2);
+        color: #fff;
+        border-radius: 999px;
+        padding: 4px 14px;
+        font-size: 0.95rem;
+      }
+      .round-tag.big {
+        display: inline-block;
+        font-size: 1.1rem;
+        padding: 6px 18px;
+        margin-bottom: 10px;
+      }
+      .hearts {
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+      }
+      .heart.lost {
+        filter: grayscale(1);
+        opacity: 0.6;
+      }
+      .heart.pop {
+        animation: heartPop 0.5s ease;
+      }
+      @keyframes heartPop {
+        0% {
+          transform: scale(1);
+        }
+        40% {
+          transform: scale(1.8) rotate(15deg);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      .arena {
+        position: relative;
+        height: 330px;
+        border: 4px solid #5a0f1a;
+        border-radius: 18px;
+        overflow: hidden;
+        background: radial-gradient(
+          ellipse at 50% 0%,
+          #d6303f 0%,
+          #e85a1a 55%,
+          #c03a0a 100%
+        );
+        margin-bottom: 14px;
+      }
+      .arena::before {
+        content: "";
+        position: absolute;
+        top: 14px;
+        right: 22px;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #fffbe0, #ffe58a 70%);
+        box-shadow: 0 0 22px 8px rgba(255, 229, 138, 0.35);
+        opacity: 0.85;
+      }
+      .arena::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 54px;
+        background: linear-gradient(180deg, transparent, #5a0f1a);
+        pointer-events: none;
+      }
+      .arena.shake {
+        animation: arenaShake 0.45s linear;
+      }
+      @keyframes arenaShake {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        15% {
+          transform: translate(-8px, 3px);
+        }
+        30% {
+          transform: translate(7px, -3px);
+        }
+        45% {
+          transform: translate(-6px, 2px);
+        }
+        60% {
+          transform: translate(5px, -2px);
+        }
+        80% {
+          transform: translate(-2px, 1px);
+        }
+      }
+      .arena .deco {
+        position: absolute;
+        font-size: 2rem;
+        opacity: 0.85;
+        pointer-events: none;
+      }
+      .boss-name {
+        text-align: center;
+        font-family: var(--font-chalk);
+        font-weight: 700;
+        color: #fff;
+        text-shadow:
+          0 2px 0 #5a0f1a,
+          0 0 6px #5a0f1a;
+        font-size: 1.05rem;
+        margin-bottom: 4px;
+        position: relative;
+      }
+      .hp-wrap {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        max-width: 420px;
+        margin: 0 auto 6px;
+        position: relative;
+      }
+      .hp-label {
+        font-family: var(--font-chalk);
+        font-weight: 700;
+        color: #fff;
+        text-shadow: 0 2px 0 #5a0f1a;
+      }
+      .hp-bar {
+        flex: 1;
+        height: 24px;
+        border: 3px solid #5a0f1a;
+        border-radius: 999px;
+        background: #444;
+        overflow: hidden;
+        position: relative;
+      }
+      .hp-fill {
+        height: 100%;
+        width: 100%;
+        background: linear-gradient(180deg, #7dff7d, #2fbf3f);
+        transition:
+          width 0.5s ease,
+          background 0.3s ease;
+      }
+      .hp-fill.mid {
+        background: linear-gradient(180deg, #ffd45a, #ff9800);
+      }
+      .hp-fill.low {
+        background: linear-gradient(180deg, #ff7a7a, #e6221a);
+      }
+      .hp-bar::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: repeating-linear-gradient(
+          90deg,
+          transparent 0,
+          transparent calc(var(--seg, 12.5%) - 2px),
+          rgba(0, 0, 0, 0.55) calc(var(--seg, 12.5%) - 2px),
+          rgba(0, 0, 0, 0.55) var(--seg, 12.5%)
+        );
+        pointer-events: none;
+      }
+      .hit-count {
+        text-align: center;
+        font-family: var(--font-chalk);
+        color: #fff;
+        text-shadow: 0 2px 0 #5a0f1a;
+        font-size: 0.95rem;
+        margin-bottom: 4px;
+        position: relative;
+      }
+      .mon-stage {
+        position: relative;
+        height: clamp(170px, 48vw, 230px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .mon-bob {
+        animation: bob 2s ease-in-out infinite;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      @keyframes bob {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-9px);
+        }
+      }
+      .mon-act {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .mon-act img {
+        max-height: 100%;
+        max-width: 78vw;
+        width: auto;
+        object-fit: contain;
+        transition: filter 0.4s ease;
+        filter: drop-shadow(0 6px 4px rgba(0, 0, 0, 0.35));
+      }
+      .mon-act.hit {
+        animation: hitShake 0.5s linear;
+      }
+      @keyframes hitShake {
+        0% {
+          transform: translateX(0) rotate(0);
+          filter: brightness(3) saturate(0);
+        }
+        15% {
+          transform: translateX(-16px) rotate(-5deg);
+          filter: brightness(2.4) saturate(0);
+        }
+        30% {
+          transform: translateX(14px) rotate(4deg);
+          filter: brightness(1.6);
+        }
+        50% {
+          transform: translateX(-9px) rotate(-2deg);
+        }
+        70% {
+          transform: translateX(5px);
+        }
+        100% {
+          transform: translateX(0) rotate(0);
+          filter: none;
+        }
+      }
+      .mon-act.lunge {
+        animation: lunge 0.7s ease;
+      }
+      @keyframes lunge {
+        0% {
+          transform: scale(1) translateY(0);
+        }
+        35% {
+          transform: scale(1.35) translateY(26px);
+        }
+        55% {
+          transform: scale(1.35) translateY(26px);
+        }
+        100% {
+          transform: scale(1) translateY(0);
+        }
+      }
+      .mon-act.popin {
+        animation: popIn 0.7s cubic-bezier(0.2, 1.6, 0.4, 1);
+      }
+      @keyframes popIn {
+        0% {
+          transform: scale(0.3) rotate(-20deg);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1) rotate(0);
+          opacity: 1;
+        }
+      }
+      .burst {
+        position: absolute;
+        left: 50%;
+        top: 30%;
+        transform: translate(-50%, -50%) scale(0);
+        font-family: var(--font-chalk);
+        font-weight: 700;
+        font-size: clamp(2rem, 9vw, 3rem);
+        color: #fff566;
+        -webkit-text-stroke: 2px #d4380d;
+        text-shadow: 0 4px 0 #d4380d;
+        pointer-events: none;
+        z-index: 5;
+        white-space: nowrap;
+      }
+      .burst.go {
+        animation: burstPop 0.9s ease forwards;
+      }
+      @keyframes burstPop {
+        0% {
+          transform: translate(-50%, -50%) scale(0) rotate(-15deg);
+          opacity: 1;
+        }
+        25% {
+          transform: translate(-50%, -60%) scale(1.3) rotate(6deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(-50%, -150%) scale(1) rotate(0);
+          opacity: 0;
+        }
+      }
+      .heroes {
+        position: absolute;
+        left: 8px;
+        right: 8px;
+        bottom: 4px;
+        display: flex;
+        justify-content: space-between;
+        pointer-events: none;
+        z-index: 2;
+      }
+      .heroes img {
+        height: 62px;
+        filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.3));
+      }
+      .heroes.cheer img {
+        animation: cheer 0.5s ease;
+      }
+      @keyframes cheer {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-22px) rotate(-6deg);
+        }
+      }
+      .heroes.hurt img {
+        animation: hurt 0.5s linear;
+      }
+      @keyframes hurt {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        20% {
+          transform: translateX(-8px);
+        }
+        40% {
+          transform: translateX(8px);
+        }
+        60% {
+          transform: translateX(-6px);
+        }
+        80% {
+          transform: translateX(6px);
+        }
+      }
+      .red-flash {
+        position: absolute;
+        inset: 0;
+        background: rgba(230, 40, 30, 0.45);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 4;
+      }
+      .red-flash.go {
+        animation: redFlash 0.5s ease;
+      }
+      @keyframes redFlash {
+        0% {
+          opacity: 0;
+        }
+        20% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+      .banner {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-chalk);
+        font-weight: 700;
+        font-size: clamp(2rem, 11vw, 3.4rem);
+        color: #fff566;
+        -webkit-text-stroke: 2px #d4380d;
+        text-shadow: 0 5px 0 #d4380d;
+        text-align: center;
+        line-height: 1.1;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 6;
+        pointer-events: none;
+        animation: bannerGo 1.6s ease forwards;
+      }
+      @keyframes bannerGo {
+        0% {
+          opacity: 0;
+          transform: scale(0.4);
+        }
+        20% {
+          opacity: 1;
+          transform: scale(1.1);
+        }
+        35% {
+          transform: scale(1);
+        }
+        80% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: scale(1.2);
+        }
+      }
+
+      /* ---------- question panel ---------- */
+      .quiz-icon {
+        border: 4px solid #333;
+        border-radius: 16px;
+        background: #fff3d6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        margin: 0 auto 10px;
+      }
+      .quiz-icon.k-quiz {
+        width: clamp(120px, 38vw, 170px);
+        height: clamp(100px, 30vw, 140px);
+      }
+      .k-quiz .color-swatch {
+        width: 86px;
+        height: 86px;
+      }
+      .question-jp {
+        text-align: center;
+        font-size: clamp(0.95rem, 4vw, 1.1rem);
+        margin-bottom: 4px;
+        color: #333;
+      }
+      .question-jp.spaced {
+        margin-bottom: 14px;
+      }
+      .question-en {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-family: var(--font-chalk);
+        color: var(--heading);
+        font-size: clamp(1.3rem, 5.5vw, 1.8rem);
+        margin-bottom: 14px;
+      }
+      .speak-btn {
+        background: var(--heading);
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        width: clamp(34px, 8vw, 42px);
+        height: clamp(34px, 8vw, 42px);
+        font-size: clamp(1rem, 4vw, 1.2rem);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        padding: 0;
+        transition:
+          transform 0.08s ease,
+          background 0.15s ease;
+      }
+      .speak-btn:active {
+        transform: scale(0.88);
+        background: #c25f00;
+      }
+      .speak-btn.big {
+        width: 76px;
+        height: 76px;
+        font-size: 2.2rem;
+        margin: 0 auto 12px;
+        animation: pulseBtn 1.2s ease-in-out infinite;
+      }
+      .opt-btn {
+        font-family: var(--font-chalk);
+        font-size: clamp(0.95rem, 4vw, 1.15rem);
+        font-weight: 700;
+        background: #fff;
+        border: 3px solid #333;
+        border-radius: 12px;
+        padding: 14px 8px;
+        cursor: pointer;
+        color: #333;
+        box-shadow: 0 4px 0 #333;
+        transition:
+          transform 0.08s ease,
+          background 0.15s ease,
+          box-shadow 0.08s ease;
+      }
+      .opt-btn:active {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 #333;
+      }
+      .opt-btn.correct {
+        background: var(--correct);
+        color: #fff;
+        border-color: #256b32;
+        box-shadow: 0 4px 0 #256b32;
+      }
+      .opt-btn.wrong {
+        background: var(--wrong);
+        color: #fff;
+        border-color: #a12c22;
+        box-shadow: 0 4px 0 #a12c22;
+      }
+      .opt-btn[disabled] {
+        cursor: default;
+      }
+      .opt-btn.tap-me {
+        animation: pulseBtn 0.9s ease-in-out infinite;
+        cursor: pointer;
+      }
+      .opt-btn.pic {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .opt-btn img {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        object-fit: contain;
+      }
+      .word-big {
+        text-align: center;
+        font-family: var(--font-chalk);
+        color: var(--heading);
+        font-size: clamp(2rem, 9vw, 2.8rem);
+        margin-bottom: 12px;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+      .feedback {
+        text-align: center;
+        font-family: var(--font-chalk);
+        font-size: 1.1rem;
+        min-height: 1.6em;
+        margin-bottom: 4px;
+      }
+      .feedback.good {
+        color: var(--correct);
+      }
+      .feedback.bad {
+        color: var(--wrong);
+      }
+      .result-panel {
+        text-align: center;
+        padding: 6px 0;
+        animation: fadeUp 0.5s ease;
+      }
+      .result-panel .big {
+        font-family: var(--font-chalk);
+        font-size: clamp(1.6rem, 7vw, 2.2rem);
+        color: var(--heading);
+        margin-bottom: 6px;
+      }
+
+      /* round 1: 4 big pictures */
+      .k-opts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 6px 0 10px;
+      }
+      .opt-btn.k-pic {
+        position: relative;
+        height: clamp(100px, 30vw, 135px);
+        padding: 8px;
+      }
+      .opt-btn.k-pic img {
+        max-width: 100%;
+        max-height: 100%;
+      }
+      .opt-btn.k-pic .color-swatch {
+        width: 76px;
+        height: 76px;
+      }
+      .opt-btn.k-pic .cat-emoji {
+        font-size: 3.4rem;
+      }
+
+      /* round 2: green Yes / red No */
+      .k-yn {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin: 8px 0;
+      }
+      .opt-btn.yn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        font-size: clamp(1.5rem, 8vw, 2.2rem);
+        padding: 14px 6px;
+        color: #fff;
+      }
+      .opt-btn.yn span {
+        font-size: 1.3em;
+        line-height: 1;
+      }
+      .opt-btn.yn.yes {
+        background: var(--correct);
+        border-color: #256b32;
+        box-shadow: 0 4px 0 #256b32;
+      }
+      .opt-btn.yn.no {
+        background: var(--wrong);
+        border-color: #a12c22;
+        box-shadow: 0 4px 0 #a12c22;
+      }
+      .opt-btn.yn.correct {
+        outline: 6px solid var(--yellow-btn);
+        outline-offset: 2px;
+      }
+      .opt-btn.yn.yes.wrong,
+      .opt-btn.yn.no.wrong {
+        opacity: 0.45;
+      }
+      .opt-btn.yn.yes.wrong {
+        background: var(--correct);
+        border-color: #256b32;
+        box-shadow: 0 4px 0 #256b32;
+      }
+      .opt-btn.yn.no.wrong {
+        background: var(--wrong);
+        border-color: #a12c22;
+        box-shadow: 0 4px 0 #a12c22;
+      }
+
+      /* round 3: microphone */
+      .mic-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        margin: 6px auto 4px;
+        width: clamp(120px, 36vw, 150px);
+        height: clamp(120px, 36vw, 150px);
+        border-radius: 50%;
+        border: 5px solid #333;
+        background: var(--bg3);
+        color: #fff;
+        box-shadow: 0 6px 0 #333;
+        cursor: pointer;
+        font-family: var(--font-jp);
+        animation: pulseBtn 1.2s ease-in-out infinite;
+      }
+      .mic-btn .mic-ico {
+        font-size: clamp(2.6rem, 12vw, 3.4rem);
+        line-height: 1;
+      }
+      .mic-btn small {
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+      .mic-btn.listening {
+        background: #d6303f;
+        animation: micPulse 0.8s ease-in-out infinite;
+      }
+      @keyframes micPulse {
+        0%,
+        100% {
+          box-shadow:
+            0 6px 0 #333,
+            0 0 0 0 rgba(230, 34, 26, 0.6);
+        }
+        50% {
+          box-shadow:
+            0 6px 0 #333,
+            0 0 0 18px rgba(230, 34, 26, 0);
+        }
+      }
+      .heard {
+        text-align: center;
+        font-size: 0.8rem;
+        color: #999;
+        min-height: 1.3em;
+      }
+      .btn.say-btn {
+        background: var(--correct);
+        color: #fff;
+        border-color: #256b32;
+        box-shadow: 0 4px 0 #256b32;
+        max-width: 300px;
+        margin: 10px auto;
+        font-size: clamp(1.2rem, 6vw, 1.6rem);
+      }
+
+      /* intro: the 3 rounds at a glance */
+      .intro-rounds {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin: 0 0 14px;
+        opacity: 0;
+        animation: fadeUp 0.6s ease forwards;
+        position: relative;
+      }
+      .intro-round {
+        background: rgba(255, 248, 238, 0.96);
+        color: #333;
+        border: 3px solid var(--orange);
+        border-radius: 14px;
+        padding: 8px 4px;
+        text-align: center;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+      .intro-round b {
+        display: block;
+        font-family: var(--font-chalk);
+        color: var(--bg3);
+        font-size: 0.8rem;
+      }
+      .intro-round span {
+        display: block;
+        font-size: 2rem;
+        line-height: 1.3;
+      }
+
+      /* round explanation screen */
+      .explain {
+        text-align: center;
+      }
+      .explain .section-title {
+        text-align: center;
+      }
+      .demo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        background: #fff3d6;
+        border: 3px solid #333;
+        border-radius: 18px;
+        padding: 14px 10px;
+        margin: 10px 0 14px;
+      }
+      .demo-ear {
+        font-size: 2.4rem;
+        animation: pulseBtn 1.1s ease-in-out infinite;
+      }
+      .demo-arrow {
+        font-size: 2rem;
+        color: var(--heading);
+      }
+      .demo-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 64px);
+        gap: 8px;
+      }
+      .demo-tile {
+        position: relative;
+        width: 64px;
+        height: 64px;
+        border: 3px solid #333;
+        border-radius: 12px;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px;
+      }
+      .demo-tile.big {
+        width: 96px;
+        height: 84px;
+      }
+      .demo-tile img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+      .demo-tile .color-swatch {
+        width: 34px;
+        height: 34px;
+        border-width: 2px;
+      }
+      .demo-tile.pick {
+        box-shadow: 0 0 0 4px var(--yellow-btn);
+        animation: pulseBtn 1s ease-in-out infinite;
+      }
+      .demo-hand {
+        position: absolute;
+        right: -10px;
+        bottom: -16px;
+        font-size: 1.7rem;
+      }
+      .demo-yn {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .demo-btn {
+        position: relative;
+        min-width: 96px;
+        padding: 8px 12px;
+        border: 3px solid #333;
+        border-radius: 12px;
+        color: #fff;
+        font-family: var(--font-chalk);
+        font-weight: 700;
+        font-size: 1.15rem;
+      }
+      .demo-btn.yes {
+        background: var(--correct);
+      }
+      .demo-btn.no {
+        background: var(--wrong);
+      }
+      .demo-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+      .demo-mic {
+        font-size: 2.2rem;
+        animation: pulseBtn 1.1s ease-in-out infinite;
+      }
+      .bubble {
+        background: #fff;
+        border: 3px solid #333;
+        border-radius: 16px;
+        padding: 4px 14px;
+        font-family: var(--font-chalk);
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: var(--heading);
+      }
+      .bubble.me {
+        color: #1e6fbf;
+        background: #fff3e0;
+      }
+      .explain-text {
+        margin: 6px 0 10px;
+      }
+      .explain-text p {
+        font-size: clamp(1.1rem, 5vw, 1.35rem);
+        font-weight: 700;
+        line-height: 1.9;
+        color: #333;
+      }
+      .yes-txt {
+        color: var(--correct);
+      }
+      .no-txt {
+        color: var(--wrong);
+      }
+      .explain .speak-btn.big {
+        margin-bottom: 4px;
+      }
+      .teacher-note {
+        text-align: left;
+        font-size: 0.75rem;
+        line-height: 1.5;
+        color: #888;
+        border-top: 2px dashed #ddd;
+        margin-top: 14px;
+        padding-top: 8px;
+      }
+
+      /* ---------- victory ---------- */
+      .victory-mon {
+        height: clamp(150px, 42vw, 210px);
+        display: block;
+        margin: 0 auto 6px;
+        animation: popIn 0.8s cubic-bezier(0.2, 1.6, 0.4, 1);
+      }
+      .victory-title {
+        font-family: var(--font-chalk);
+        font-weight: 700;
+        text-align: center;
+        font-size: clamp(1.8rem, 8vw, 2.6rem);
+        color: var(--orange);
+        text-shadow: 0 3px 0 #7a2f00;
+        margin-bottom: 4px;
+      }
+      .stars {
+        text-align: center;
+        font-size: 2.4rem;
+        letter-spacing: 6px;
+        margin-bottom: 6px;
+      }
+      .stars span {
+        display: inline-block;
+        animation: starPop 0.6s ease backwards;
+      }
+      .stars span:nth-child(2) {
+        animation-delay: 0.3s;
+      }
+      .stars span:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+      .result-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 6px;
+      }
+      .result-icon {
+        height: clamp(60px, 16vw, 90px);
+        width: auto;
+        animation: cheer 0.8s ease infinite;
+      }
+      .result-msg {
+        text-align: center;
+        font-size: 1.05rem;
+        color: #333;
+        margin-bottom: 14px;
+        line-height: 1.8;
+      }
+      .confetti {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 50;
+        overflow: hidden;
+      }
+      .confetti span {
+        position: absolute;
+        top: -40px;
+        font-size: 1.6rem;
+        animation: confettiFall linear forwards;
+      }
+      @keyframes confettiFall {
+        to {
+          transform: translateY(110vh) rotate(540deg);
+        }
+      }
+
+      /* ---------- unit 17 theme + letter tiles ---------- */
+      h1.page-title {
+        color: #ffd23f;
+        text-shadow: 0 3px 0 #8b1a2b;
+      }
+      .arena {
+        background: linear-gradient(
+          180deg,
+          #8fd9ff 0%,
+          #c8f0a0 68%,
+          #5aa84a 100%
+        );
+      }
+      .arena::before {
+        background: radial-gradient(circle at 35% 35%, #ffefae, #ffd23f 70%);
+        box-shadow: 0 0 24px 8px rgba(255, 210, 63, 0.5);
+      }
+      .arena::after {
+        background: linear-gradient(180deg, transparent, #3d7a2e);
+      }
+      .text-tile {
+        font-family: var(--font-chalk);
+        font-weight: 700;
+        font-size: clamp(2.4rem, 13vw, 3.6rem);
+        line-height: 1;
+        color: #333;
+      }
+      .text-tile.word {
+        font-size: clamp(2rem, 10vw, 3rem);
+      }
+      .text-tile.sm {
+        font-size: 1.7rem;
+      }
+      .opt-btn.correct .text-tile,
+      .opt-btn.wrong .text-tile {
+        color: #fff;
+      }
+    </style>
   </head>
   <body>
-    <div class="sun"></div>
-    <div class="cloud cloud1"></div>
-    <div class="cloud cloud2"></div>
     <a class="back-btn" href="index.html">← Back</a>
     <h1 class="page-title">Unit 17</h1>
 
     <div id="app"></div>
 
-    <script src="kinder.js"></script>
+    <script>
+      /* ============================================================
+   Unit 17 - phonics boss-battle engine (all scripts inline)
+   Round types:  "listen"  hear a word, tap 1 of 4 pictures
+                 "yesno"   1 picture + a spoken word, green Yes / red No
+                 "speak"   "What's this?" - the child says the answer
+   ============================================================ */
+      const Kinder = (() => {
+        const DEFAULTS = {
+          imgPath: "../images/",
+          hearts: 5,
+          hitsPerRound: 6,
+          optionCount: 4,
+          monsterPrefix: "1mon",
+          monsterSets: ["1mon", "2mon", "3mon", "4mon"],
+          bossName: "Monster",
+          bossNames: {
+            "1mon": ["Jungle Monster"],
+            "2mon": ["Tree Monster"],
+            "3mon": ["Tiger Monster"],
+            "4mon": ["Godzilla Monster"],
+          },
+          items: [],
+          rounds: ["listen", "yesno", "speak"],
+          heading: "えいごを おぼえよう！",
+          topicJp: "えいご",
+          speakPrompt: "What color?",
+          story: null,
+        };
+
+        const HERO_A = "sh1"; // Sami
+        const HERO_B = "kh1"; // Kevin
+        const HIT_WORDS = ["POW!", "BAM!", "WHAM!", "ZAP!", "BOOM!", "SMASH!"];
+        const PRAISE = [
+          "Great!",
+          "Awesome!",
+          "Super!",
+          "Nice hit!",
+          "Fantastic!",
+          "Wow!",
+        ];
+        const MUSIC_BPM = [130, 140, 150];
+        const MANNER_NOTE =
+          "おうちで あそぶ ときは、マナーモードを オフに して、おとを だしてね！ 🔊";
+
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const MIC_OFF =
+          new URLSearchParams(location.search).get("mic") === "off";
+
+        const ROUND_BASE = {
+          hear: {
+            icon: "👂",
+            short: "きいて えらぶ",
+            title: "👂 Listen!",
+            lines: ["ことばを きいてね。", "はじめの もじを タップ！"],
+            say: "ことばを きいてね。 はじめの もじを タップ！",
+          },
+          speak: {
+            icon: "🎤",
+            short: "はなす",
+            title: "🎤 Speak!",
+            lines: [
+              "えを みて、えいごで いってね！",
+              "マイクを おして はなそう！",
+            ],
+            say: "えを みて、えいごで いってね。 マイクを おして はなそう！",
+            note:
+              "Teacher note: the mic needs HTTPS and a browser with speech recognition (Chrome / Safari). " +
+              "iPhone home-screen apps can block it. If the mic is not available the game automatically " +
+              "switches to a 'say it, then tap ✔' button. Add ?mic=off to the page address to always use the tap button.",
+          },
+          pick: {
+            icon: "👆",
+            short: "えらぶ",
+            title: "👆 Pick!",
+            lines: ["えを みてね。", "あう もじを タップ！"],
+            say: "えを みてね。 あう もじを タップ！",
+          },
+        };
+
+        let cfg = null;
+        let app = null;
+        let state = {};
+        let studied = new Set();
+
+        /* ---------------- helpers ---------------- */
+        const $ = (id) => document.getElementById(id);
+        function shuffle(arr) {
+          const a = arr.slice();
+          for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+          }
+          return a;
+        }
+        const sample = (arr, n) => shuffle(arr).slice(0, n);
+        const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+        const sayOf = (it) =>
+          it.say || it.word; /* what the voice says (the picture word) */
+        const kindOf = (it) => (it.word.length > 1 ? "word" : "letter");
+        const poolOf = (rd) =>
+          rd.pool
+            ? cfg.items.filter((x) => rd.pool.includes(x.word))
+            : cfg.items;
+        const esc = (s) =>
+          String(s)
+            .replace(/&/g, "&amp;")
+            .replace(/"/g, "&quot;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+
+        const rounds = () =>
+          cfg.rounds.map((r) => (typeof r === "string" ? { type: r } : r));
+
+        function roundInfo(rd) {
+          const base = ROUND_BASE[rd.type] || ROUND_BASE.hear;
+          const info = { ...base };
+          if (rd.type === "speak") {
+            info.lines = [
+              `<span class="en">${esc(rd.prompt || cfg.speakPrompt)}</span> と きかれるよ。`,
+              ...base.lines,
+            ];
+          }
+          if (rd.lines) info.lines = rd.lines;
+          if (rd.say) info.say = rd.say;
+          if (rd.note !== undefined) info.note = rd.note;
+          return info;
+        }
+
+        function pic(it) {
+          if (it.emoji) return `<span class="cat-emoji">${it.emoji}</span>`;
+          const fb = it.hex
+            ? `<span class=&quot;color-swatch&quot; style=&quot;background:${it.hex}&quot;></span>`
+            : "";
+          return `<img src="${cfg.imgPath}${it.key || it.word}.png" alt="" onerror="this.outerHTML='${fb}'" />`;
+        }
+        function monSrc(n) {
+          return `${cfg.imgPath}${cfg.monsterPrefix}${n}.png`;
+        }
+        function bossNameOf(n) {
+          const names = cfg.bossNames;
+          const list = Array.isArray(names)
+            ? names
+            : (names || {})[cfg.monsterPrefix] || [];
+          return list[n - 1] ?? list[0] ?? cfg.bossName ?? "";
+        }
+        function monImgTag(n, id) {
+          return `<img ${id ? `id="${id}"` : ""} src="${monSrc(n)}" alt="monster" onerror="this.outerHTML='<div style=&quot;font-size:7rem&quot;>👾</div>'" />`;
+        }
+        function heroImg(name) {
+          return `<img src="${cfg.imgPath}${name}.png" alt="" onerror="this.style.display='none'" />`;
+        }
+        function restartAnim(el, cls) {
+          if (!el) return;
+          el.classList.remove(cls);
+          void el.offsetWidth;
+          el.classList.add(cls);
+        }
+
+        /* ---------------- speaking (text to speech) ---------------- */
+        function speakText(text, lang = "en-US", rate = 0.85) {
+          if (!("speechSynthesis" in window) || !text) return;
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = lang;
+          utter.rate = rate;
+          window.speechSynthesis.speak(utter);
+        }
+
+        /* ---------------- listening (speech recognition) ---------------- */
+        function listenOnce() {
+          return new Promise((resolve) => {
+            if (!SR) return resolve({ status: "unsupported" });
+            let rec;
+            try {
+              rec = new SR();
+            } catch (e) {
+              return resolve({ status: "unsupported" });
+            }
+            const alts = [];
+            let done = false;
+            let timer = null;
+            const finish = (r) => {
+              if (done) return;
+              done = true;
+              clearTimeout(timer);
+              try {
+                rec.abort();
+              } catch (e) {}
+              resolve(r);
+            };
+            rec.lang = "en-US";
+            rec.interimResults = false;
+            rec.maxAlternatives = 5;
+            rec.continuous = false;
+            rec.onresult = (e) => {
+              for (const res of e.results)
+                for (let i = 0; i < res.length; i++)
+                  alts.push(res[i].transcript);
+            };
+            rec.onerror = (e) => {
+              if (e.error === "no-speech" || e.error === "aborted") return;
+              finish({ status: "error", error: e.error });
+            };
+            rec.onend = () =>
+              finish(
+                alts.length ? { status: "heard", alts } : { status: "none" },
+              );
+            timer = setTimeout(() => {
+              try {
+                rec.stop();
+              } catch (e) {}
+            }, 6000);
+            try {
+              rec.start();
+            } catch (e) {
+              finish({ status: "error", error: String(e) });
+            }
+          });
+        }
+
+        const norm = (s) =>
+          String(s)
+            .toLowerCase()
+            .replace(/\b10\b/g, " ten ")
+            .replace(/[^a-z\s]/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+        function lev(a, b) {
+          const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+          for (let j = 1; j <= b.length; j++) d[0][j] = j;
+          for (let i = 1; i <= a.length; i++)
+            for (let j = 1; j <= b.length; j++)
+              d[i][j] = Math.min(
+                d[i - 1][j] + 1,
+                d[i][j - 1] + 1,
+                d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
+              );
+          return d[a.length][b.length];
+        }
+        function heardMatches(alts, item) {
+          const targets = [sayOf(item), ...(item.heard || [])].map(norm);
+          const others = cfg.items
+            .filter((x) => x !== item)
+            .flatMap((x) => [sayOf(x), ...(x.heard || [])])
+            .map(norm);
+          for (const a of alts) {
+            const n = norm(a);
+            const padded = ` ${n} `;
+            if (targets.some((t) => padded.includes(` ${t} `))) return true;
+            for (const tok of n.split(" ")) {
+              if (tok.length < 4 || others.includes(tok)) continue;
+              if (targets.some((t) => t.length >= 4 && lev(tok, t) <= 1))
+                return true;
+            }
+          }
+          return false;
+        }
+
+        /* ---------------- sound effects ---------------- */
+        let audioCtx = null;
+        function getCtx() {
+          if (!audioCtx)
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          return audioCtx;
+        }
+        function playTone(
+          freq,
+          startTime,
+          duration,
+          gainPeak,
+          type = "triangle",
+        ) {
+          const ctx = getCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.value = freq;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          gain.gain.setValueAtTime(0, startTime);
+          gain.gain.linearRampToValueAtTime(gainPeak, startTime + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+          osc.start(startTime);
+          osc.stop(startTime + duration + 0.02);
+        }
+        function playSweep(from, to, duration, gainPeak, type = "square") {
+          const ctx = getCtx();
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(from, now);
+          osc.frequency.exponentialRampToValueAtTime(to, now + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          gain.gain.setValueAtTime(gainPeak, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        }
+        function playGemSound() {
+          const now = getCtx().currentTime;
+          playTone(880, now, 0.15, 0.18);
+          playTone(1318.5, now + 0.07, 0.2, 0.18);
+        }
+        function playHitSound() {
+          const now = getCtx().currentTime;
+          playSweep(520, 70, 0.25, 0.25, "square");
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) =>
+            playTone(f, now + 0.05 + i * 0.07, 0.2, 0.14),
+          );
+        }
+        function playRoarSound() {
+          playSweep(170, 45, 0.55, 0.28, "sawtooth");
+          const now = getCtx().currentTime;
+          playTone(196, now, 0.18, 0.1);
+          playTone(155, now + 0.08, 0.2, 0.1);
+        }
+        function playRoundClearSound() {
+          const now = getCtx().currentTime;
+          [523.25, 659.25, 783.99, 659.25, 783.99, 1046.5].forEach((f, i) =>
+            playTone(f, now + i * 0.11, 0.25, 0.2),
+          );
+        }
+        function playFightSound() {
+          const now = getCtx().currentTime;
+          playTone(392, now, 0.15, 0.2, "square");
+          playTone(392, now + 0.16, 0.15, 0.2, "square");
+          playTone(587.33, now + 0.32, 0.35, 0.22, "square");
+        }
+        function playWinFanfare() {
+          const now = getCtx().currentTime;
+          const notes = [
+            523.25, 523.25, 659.25, 783.99, 1046.5, 1318.51, 1046.5, 1318.51,
+            1567.98,
+          ];
+          const times = [0, 0.15, 0.3, 0.45, 0.6, 0.8, 1.0, 1.15, 1.35];
+          notes.forEach((f, i) => playTone(f, now + times[i], 0.35, 0.22));
+        }
+        function playGameOverSound() {
+          const now = getCtx().currentTime;
+          [392, 349.23, 329.63, 261.63].forEach((f, i) =>
+            playTone(f, now + i * 0.2, 0.3, 0.16),
+          );
+        }
+
+        /* ---------------- background music (spooky) ---------------- */
+        const Music = (() => {
+          const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+          const STEPS = 32;
+          const VOL = 0.6;
+          const TRACKS = {
+            story: {
+              bpm: 108,
+              roots: [45, 45, 41, 40],
+              chords: [
+                [57, 60, 64],
+                [57, 60, 64],
+                [53, 57, 60],
+                [52, 56, 59],
+              ],
+              bassType: "sawtooth",
+              leadType: "triangle",
+              leadEvery: 2,
+              drums: "sparse",
+            },
+            battle: {
+              bpm: 140,
+              roots: [45, 41, 43, 40],
+              chords: [
+                [57, 60, 64],
+                [53, 57, 60],
+                [55, 59, 62],
+                [52, 56, 59],
+              ],
+              bassType: "square",
+              leadType: "square",
+              leadEvery: 1,
+              drums: "full",
+            },
+          };
+          let master = null,
+            timer = null,
+            step = 0,
+            nextTime = 0;
+          let cur = null,
+            key = null,
+            wanted = null,
+            muted = false,
+            noiseBuf = null;
+
+          function out() {
+            const ctx = getCtx();
+            if (!master) {
+              master = ctx.createGain();
+              master.gain.value = muted ? 0 : VOL;
+              master.connect(ctx.destination);
+            }
+            return master;
+          }
+          function note(freq, t, dur, vol, type) {
+            const ctx = getCtx();
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = type;
+            osc.frequency.value = freq;
+            osc.connect(g);
+            g.connect(out());
+            g.gain.setValueAtTime(0, t);
+            g.gain.linearRampToValueAtTime(vol, t + 0.01);
+            g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+            osc.start(t);
+            osc.stop(t + dur + 0.02);
+          }
+          function kick(t, vol) {
+            const ctx = getCtx();
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(150, t);
+            osc.frequency.exponentialRampToValueAtTime(45, t + 0.15);
+            osc.connect(g);
+            g.connect(out());
+            g.gain.setValueAtTime(vol, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+            osc.start(t);
+            osc.stop(t + 0.22);
+          }
+          function noiseHit(t, dur, vol, hp) {
+            const ctx = getCtx();
+            if (!noiseBuf) {
+              noiseBuf = ctx.createBuffer(
+                1,
+                ctx.sampleRate * 0.3,
+                ctx.sampleRate,
+              );
+              const d = noiseBuf.getChannelData(0);
+              for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+            }
+            const src = ctx.createBufferSource();
+            const f = ctx.createBiquadFilter();
+            const g = ctx.createGain();
+            src.buffer = noiseBuf;
+            f.type = "highpass";
+            f.frequency.value = hp;
+            src.connect(f);
+            f.connect(g);
+            g.connect(out());
+            g.gain.setValueAtTime(vol, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+            src.start(t);
+            src.stop(t + dur + 0.02);
+          }
+          const ARP = [0, 1, 2, 1, 0, 1, 2, 2];
+          function playStep(s, t) {
+            const bar = Math.floor(s / 8);
+            const p = s % 8;
+            const beat = 60 / cur.bpm / 2;
+            const root = cur.roots[bar];
+            const chord = cur.chords[bar];
+            if (cur.drums === "full") {
+              const hi = p === 3 || p === 6 ? 12 : 0;
+              note(mtof(root + hi), t, beat * 0.9, 0.16, cur.bassType);
+              if (p === 0 || p === 4) kick(t, 0.35);
+              if (p === 2 || p === 6) noiseHit(t, 0.1, 0.12, 1500);
+              noiseHit(t, 0.04, 0.035, 7000);
+            } else {
+              if (p % 2 === 0)
+                note(mtof(root), t, beat * 1.8, 0.13, cur.bassType);
+              if (p === 0 && bar % 2 === 0) kick(t, 0.3);
+            }
+            if (p % cur.leadEvery === 0) {
+              const oct = cur.drums === "full" && bar >= 2 ? 24 : 12;
+              note(
+                mtof(chord[ARP[p]] + oct),
+                t,
+                beat * 0.8,
+                0.07,
+                cur.leadType,
+              );
+            }
+          }
+          function tick() {
+            if (!cur) return;
+            const ctx = getCtx();
+            while (nextTime < ctx.currentTime + 0.2) {
+              playStep(step, nextTime);
+              nextTime += 60 / cur.bpm / 2;
+              step = (step + 1) % STEPS;
+            }
+          }
+          function begin(req) {
+            const k = req.name + ":" + (req.bpm || "");
+            if (key === k && timer) return;
+            clearInterval(timer);
+            cur = { ...TRACKS[req.name] };
+            if (req.bpm) cur.bpm = req.bpm;
+            key = k;
+            step = 0;
+            nextTime = getCtx().currentTime + 0.5;
+            timer = setInterval(tick, 50);
+          }
+          function tryStart() {
+            if (!wanted) return;
+            if (getCtx().state !== "running") return;
+            begin(wanted);
+          }
+          function play(name, bpm) {
+            wanted = { name, bpm };
+            getCtx()
+              .resume()
+              .then(tryStart)
+              .catch(() => {});
+          }
+          function stop() {
+            clearInterval(timer);
+            timer = null;
+            cur = null;
+            key = null;
+            wanted = null;
+          }
+
+          ["pointerdown", "touchstart", "keydown"].forEach((ev) =>
+            document.addEventListener(
+              ev,
+              () =>
+                getCtx()
+                  .resume()
+                  .then(tryStart)
+                  .catch(() => {}),
+              { passive: true },
+            ),
+          );
+          document.addEventListener("visibilitychange", () => {
+            if (!audioCtx) return;
+            document.hidden ? audioCtx.suspend() : audioCtx.resume();
+          });
+
+          function addMuteButton() {
+            if (document.getElementById("musicToggle")) return;
+            const mb = document.createElement("button");
+            mb.id = "musicToggle";
+            mb.textContent = "🎵";
+            mb.setAttribute("aria-label", "Music on/off");
+            mb.style.cssText =
+              "position:fixed;top:calc(10px + env(safe-area-inset-top, 0px));right:16px;z-index:10;font-size:1.1rem;background:#ffe066;border:3px solid #c03a0a;border-radius:999px;padding:6px 12px;box-shadow:0 3px 0 #c03a0a;cursor:pointer;";
+            mb.onclick = () => {
+              muted = !muted;
+              if (master) master.gain.value = muted ? 0 : VOL;
+              mb.textContent = muted ? "🔇" : "🎵";
+            };
+            document.body.appendChild(mb);
+          }
+
+          return { play, stop, addMuteButton };
+        })();
+
+        /* ---------------- state ---------------- */
+        function resetAll() {
+          studied = new Set();
+          if (cfg.monsterSets && cfg.monsterSets.length)
+            cfg.monsterPrefix = pick(cfg.monsterSets);
+          state = {
+            screen: "story",
+            round: 0,
+            hits: 0,
+            hearts: cfg.hearts,
+            wrongTotal: 0,
+            lastId: null,
+            ynHist: [],
+            q: null,
+            listening: false,
+            micMode: SR && !MIC_OFF ? "mic" : "self",
+          };
+        }
+
+        function render() {
+          if (state.screen === "story") return renderStory();
+          if (state.screen === "study") return renderStudy();
+          if (state.screen === "explain") return renderExplain();
+          if (state.screen === "victory") return renderVictory();
+        }
+
+        /* ---------------- 1. story ---------------- */
+        function renderStory() {
+          Music.play("story");
+          const rs = rounds();
+          const lines = cfg.story || [
+            "モンスターが あらわれた！",
+            "えいごで たたかおう！",
+            `${rs.length}つの ラウンドを クリアしよう！`,
+          ];
+          const ps = lines
+            .map((t, i) => {
+              const hot = i === lines.length - 1 ? ' class="hot"' : "";
+              return `<p${hot} style="animation-delay:${(0.3 + i).toFixed(1)}s">${t}</p>`;
+            })
+            .join("");
+          const noteDelay = (0.3 + lines.length).toFixed(1);
+          const btnDelay = (1.3 + lines.length).toFixed(1);
+          const overview = rs
+            .map((rd, i) => {
+              const inf = roundInfo(rd);
+              return `<div class="intro-round"><b>ROUND ${i + 1}</b><span>${inf.icon}</span>${inf.short}</div>`;
+            })
+            .join("");
+
+          app.innerHTML = `
+      <div class="story">
+        <span class="leaf" style="top:8px;left:6px">🌴</span>
+        <span class="leaf" style="top:6px;right:8px;animation-delay:.8s">🌿</span>
+        <span class="leaf" style="top:150px;left:-4px;animation-delay:1.4s">🍃</span>
+        <span class="leaf" style="top:140px;right:-2px;animation-delay:.4s">🌴</span>
+
+        <div class="story-title">Adventure Island 🌴</div>
+        ${monImgTag(1).replace("<img ", '<img class="shadow-monster" ')}
+        <div class="story-heroes">${heroImg(HERO_A)}${heroImg(HERO_B)}</div>
+
+        <div class="dialogue">
+          ${ps}
+          <p class="note" style="animation-delay:${noteDelay}s">${MANNER_NOTE}</p>
+        </div>
+
+        <div class="intro-rounds" style="animation-delay:${noteDelay}s">${overview}</div>
+
+        <div class="btn-row" style="animation-delay:${btnDelay}s">
+          <button class="btn btn-primary btn-big" id="acceptBtn">
+            Let's go!
+            <small>いくよ！</small>
+          </button>
+        </div>
+      </div>
+    `;
+          $("acceptBtn").onclick = () => {
+            Music.stop();
+            playFightSound();
+            state.screen = "study";
+            render();
+          };
+        }
+
+        /* ---------------- 2. study screen ---------------- */
+        function renderStudy() {
+          const cards = cfg.items
+            .map(
+              (it) => `
+          <div class="vocab-card" data-gem="${esc(it.word)}" data-say="${esc(sayOf(it))}">
+            <span class="star">⭐</span>
+            <div class="icon-box">${pic(it)}</div>
+            <div class="label"><div class="en-word">${esc(it.word)}</div></div>
+          </div>`,
+            )
+            .join("");
+
+          app.innerHTML = `
+      <h2 class="section-title">${cfg.heading}</h2>
+
+      <div class="help-bubble">
+        ${heroImg(HERO_A)}
+        <div class="txt"><span class="en">Help us!</span><br>モンスターを たおす ために、${cfg.topicJp} を おぼえて！</div>
+        ${heroImg(HERO_B)}
+      </div>
+
+      <p class="jp">
+        カードを タップして、おとを きこう。<br>
+        ぜんぶ タップすると バトルが はじまるよ！
+      </p>
+      <div class="gem-counter" id="gemCounter"></div>
+      <div class="gem-bar"><div id="gemFill"></div></div>
+
+      <div class="vocab-grid">${cards}</div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary btn-big" id="battleBtn">⚔️ Battle!</button>
+      </div>
+    `;
+
+          const battleBtn = $("battleBtn");
+          const gemEls = [...app.querySelectorAll("[data-gem]")];
+          const total = gemEls.length;
+
+          function updateGems() {
+            const n = studied.size;
+            $("gemCounter").textContent = `💎 ${n} / ${total}`;
+            $("gemFill").style.width = total ? `${(n / total) * 100}%` : "100%";
+            const ready = n >= total;
+            battleBtn.disabled = !ready;
+            battleBtn.classList.toggle("btn-big", ready);
+            battleBtn.innerHTML = ready
+              ? `⚔️ Battle Start!<small>たたかいへ！</small>`
+              : `Battle<small>ぜんぶ タップしてね</small>`;
+          }
+          updateGems();
+
+          gemEls.forEach((el) => {
+            const gid = el.dataset.gem;
+            if (studied.has(gid)) el.classList.add("got");
+            el.addEventListener("click", () => {
+              speakText(el.dataset.say);
+              if (!studied.has(gid)) {
+                studied.add(gid);
+                el.classList.add("got");
+                playGemSound();
+                updateGems();
+              }
+            });
+          });
+
+          battleBtn.onclick = () => {
+            if (battleBtn.disabled) return;
+            state.wrongTotal = 0;
+            state.round = 0;
+            state.screen = "explain";
+            render();
+          };
+        }
+
+        /* ---------------- 2b. round explanation ---------------- */
+        function demoHtml(type) {
+          const letters = cfg.items
+            .filter((x) => kindOf(x) === "letter")
+            .slice(0, 4);
+          const a = cfg.items[0] || { word: "", key: "" };
+          const tt = (it) =>
+            `<span class="text-tile sm">${esc(it.word)}</span>`;
+          if (type === "speak")
+            return `<div class="demo">
+        <div class="demo-tile big">${pic(a)}</div>
+        <div class="demo-col">
+          <div class="bubble">${esc(cfg.speakPrompt)}</div>
+          <div class="demo-mic">🎤</div>
+          <div class="bubble me">${esc(sayOf(a))}!</div>
+        </div>
+      </div>`;
+          if (type === "pick") {
+            const b =
+              cfg.items.find((x) => x !== a && kindOf(x) === kindOf(a)) || a;
+            return `<div class="demo">
+        <div class="demo-tile big">${pic(a)}</div>
+        <div class="demo-arrow">➜</div>
+        <div class="demo-grid">
+          <div class="demo-tile pick">${tt(a)}<span class="demo-hand">👆</span></div>
+          <div class="demo-tile">${tt(b)}</div>
+        </div>
+      </div>`;
+          }
+          return `<div class="demo">
+      <div class="demo-ear">🔊</div><div class="demo-arrow">➜</div>
+      <div class="demo-grid">
+        ${letters
+          .map(
+            (it, i) =>
+              `<div class="demo-tile${i === 0 ? " pick" : ""}">${tt(it)}${i === 0 ? '<span class="demo-hand">👆</span>' : ""}</div>`,
+          )
+          .join("")}
+      </div>
+    </div>`;
+        }
+
+        function renderExplain() {
+          const rs = rounds();
+          const rd = rs[state.round];
+          const info = roundInfo(rd);
+          app.innerHTML = `
+      <div class="explain">
+        <span class="round-tag big">ROUND ${state.round + 1} / ${rs.length}</span>
+        <h2 class="section-title">${info.title}</h2>
+        ${demoHtml(rd.type)}
+        <div class="explain-text">${info.lines.map((l) => `<p>${l}</p>`).join("")}</div>
+        <button class="speak-btn big" data-say="${esc(info.say)}" aria-label="Listen">🔊</button>
+        ${info.note ? `<p class="teacher-note">${info.note}</p>` : ""}
+        <div class="btn-row">
+          <button class="btn btn-primary btn-big" id="goBtn">Start!<small>はじめる！</small></button>
+        </div>
+      </div>
+    `;
+          app.querySelectorAll(".speak-btn").forEach((b) => {
+            b.onclick = () => speakText(b.dataset.say, "ja-JP", 0.9);
+          });
+          setTimeout(() => {
+            if (state.screen === "explain") speakText(info.say, "ja-JP", 0.9);
+          }, 400);
+          $("goBtn").onclick = () => {
+            window.speechSynthesis && window.speechSynthesis.cancel();
+            startRound(state.round);
+          };
+        }
+
+        /* ---------------- 3. battle ---------------- */
+        function startRound(r) {
+          state.screen = "battle";
+          state.round = r;
+          state.hits = 0;
+          state.hearts = cfg.hearts;
+          state.lastId = null;
+          state.ynHist = [];
+          state.q = null;
+          state.listening = false;
+          Music.play("battle", MUSIC_BPM[r] || 150);
+          renderBattle();
+          playFightSound();
+          nextQuestion();
+        }
+
+        function heartsHtml() {
+          let h = "";
+          for (let i = 0; i < cfg.hearts; i++) {
+            h += `<span class="heart ${i < state.hearts ? "" : "lost"}">${i < state.hearts ? "❤️" : "🖤"}</span>`;
+          }
+          return h;
+        }
+
+        function renderBattle() {
+          const rs = rounds();
+          app.innerHTML = `
+      <div class="hud">
+        <span class="round-tag">ROUND ${state.round + 1} / ${rs.length} ${roundInfo(rs[state.round]).icon}</span>
+        <span class="hearts" id="hearts">${heartsHtml()}</span>
+      </div>
+
+      <div class="arena" id="arena">
+        <span class="deco" style="top:50px;left:6px">🌴</span>
+        <span class="deco" style="top:50px;right:6px">🌴</span>
+        <div class="boss-name" id="bossName">👹 ${bossNameOf(state.round + 1)}</div>
+        <div class="hp-wrap">
+          <span class="hp-label">HP</span>
+          <div class="hp-bar" style="--seg:${100 / cfg.hitsPerRound}%"><div class="hp-fill" id="hpFill"></div></div>
+        </div>
+        <div class="hit-count" id="hitCount"></div>
+
+        <div class="mon-stage">
+          <div class="mon-bob">
+            <div class="mon-act" id="monAct">${monImgTag(state.round + 1, "monImg")}</div>
+          </div>
+          <div class="burst" id="burst"></div>
+        </div>
+
+        <div class="heroes" id="heroes">${heroImg(HERO_A)}${heroImg(HERO_B)}</div>
+        <div class="red-flash" id="redFlash"></div>
+        <div class="banner" id="banner">ROUND ${state.round + 1}<br>FIGHT!</div>
+      </div>
+
+      <div id="qPanel"></div>
+    `;
+          updateHud();
+          setTimeout(() => $("banner")?.remove(), 1650);
+        }
+
+        function updateHud() {
+          const pct =
+            ((cfg.hitsPerRound - state.hits) / cfg.hitsPerRound) * 100;
+          const fill = $("hpFill");
+          if (fill) {
+            fill.style.width = pct + "%";
+            fill.className =
+              "hp-fill" + (pct <= 25 ? " low" : pct <= 60 ? " mid" : "");
+          }
+          const hc = $("hitCount");
+          if (hc) hc.textContent = `⚔️ ${state.hits} / ${cfg.hitsPerRound}`;
+          const hearts = $("hearts");
+          if (hearts) hearts.innerHTML = heartsHtml();
+          const img = $("monImg");
+          if (img) {
+            const k = state.hits;
+            img.style.filter = `saturate(${1 - k * 0.07}) brightness(${1 - k * 0.035}) drop-shadow(0 6px 4px rgba(0,0,0,.35))`;
+          }
+        }
+
+        /* ---- questions ---- */
+        function makeQuestion(rd) {
+          const items = poolOf(rd);
+          const cand = items.filter((x) => x.word !== state.lastId);
+          const item = pick(cand.length ? cand : items);
+          state.lastId = item.word;
+          const others = items.filter((x) => x !== item);
+
+          if (rd.type === "hear") {
+            const n = Math.min(cfg.optionCount, items.length);
+            return {
+              type: "hear",
+              item,
+              opts: shuffle([item, ...sample(others, n - 1)]),
+            };
+          }
+          if (rd.type === "pick") {
+            const same = items.filter(
+              (x) => x !== item && kindOf(x) === kindOf(item),
+            );
+            const pool = same.length ? same : others;
+            return { type: "pick", item, opts: shuffle([item, pick(pool)]) };
+          }
+          return { type: "speak", item, prompt: rd.prompt || cfg.speakPrompt };
+        }
+
+        function speakAreaHtml() {
+          if (state.micMode === "mic")
+            return `<button class="mic-btn" id="micBtn"><span class="mic-ico">🎤</span><small>おして はなそう！</small></button>
+              <div class="heard" id="heard"></div>`;
+          return `<p class="question-jp">えいごで いってから、ボタンを おしてね！</p>
+            <button class="btn say-btn" id="saidBtn">いえた！ ✔</button>`;
+        }
+
+        function textOpts(q) {
+          return q.opts
+            .map(
+              (o) =>
+                `<button class="opt-btn pic k-pic" data-correct="${o === q.item}"><span class="text-tile${kindOf(o) === "word" ? " word" : ""}">${esc(o.word)}</span></button>`,
+            )
+            .join("");
+        }
+
+        function questionHtml(q) {
+          if (q.type === "hear")
+            return `
+        <p class="question-jp spaced">ことばを きいて、はじめの もじを タップ！</p>
+        <button class="speak-btn big" data-say="${esc(sayOf(q.item))}" aria-label="Listen">🔊</button>
+        <div class="k-opts">${textOpts(q)}</div>`;
+          if (q.type === "pick")
+            return `
+        <div class="quiz-icon k-quiz">${pic(q.item)}</div>
+        <p class="question-jp">えに あう もじは どっち？</p>
+        <button class="speak-btn big" data-say="${esc(sayOf(q.item))}" aria-label="Listen">🔊</button>
+        <div class="k-opts">${textOpts(q)}</div>`;
+          return `
+      <div class="quiz-icon k-quiz">${pic(q.item)}</div>
+      <p class="question-en">${esc(q.prompt)} <button class="speak-btn" data-say="${esc(q.prompt)}" aria-label="Listen">🔊</button></p>
+      <div id="speakArea">${speakAreaHtml()}</div>`;
+        }
+
+        function setFb(text, cls) {
+          const fb = $("feedback");
+          if (!fb) return;
+          fb.textContent = text;
+          fb.className = "feedback" + (cls ? " " + cls : "");
+        }
+
+        function nextQuestion() {
+          const rd = rounds()[state.round];
+          const q = makeQuestion(rd);
+          q.tries = 0;
+          q.nones = 0;
+          q.done = false;
+          state.q = q;
+          state.listening = false;
+          const panel = $("qPanel");
+          panel.innerHTML =
+            questionHtml(q) + `<div class="feedback" id="feedback"></div>`;
+          panel.querySelectorAll(".speak-btn").forEach((b) => {
+            b.onclick = () => speakText(b.dataset.say);
+          });
+          if (q.type === "speak") wireSpeak(q);
+          else
+            panel
+              .querySelectorAll(".opt-btn")
+              .forEach((b) => (b.onclick = () => onAnswer(b, q)));
+          const auto = q.type === "speak" ? q.prompt : sayOf(q.item);
+          setTimeout(() => {
+            if (state.q === q) speakText(auto);
+          }, 300);
+        }
+
+        function onAnswer(btn, q) {
+          if (q.done) return;
+          q.done = true;
+          const panel = $("qPanel");
+          const btns = [...panel.querySelectorAll(".opt-btn")];
+          const correctBtn = btns.find((b) => b.dataset.correct === "true");
+          const isCorrect = btn.dataset.correct === "true";
+          btns.forEach((b) => {
+            b.disabled = true;
+            b.onclick = null;
+          });
+          correctBtn.classList.add("correct");
+
+          if (isCorrect) return hit();
+          btn.classList.add("wrong");
+          if (miss()) return;
+          setFb("ざんねん…！ ひかる ボタンを タップ！", "bad");
+          speakText(sayOf(q.item));
+          correctBtn.disabled = false;
+          correctBtn.classList.add("tap-me");
+          correctBtn.onclick = () => nextQuestion();
+        }
+
+        /* speaking round */
+        function wireSpeak(q) {
+          const mb = $("micBtn");
+          if (mb) mb.onclick = () => onMic(q);
+          const sb = $("saidBtn");
+          if (sb) sb.onclick = () => onSaid(q);
+        }
+
+        function useSelfCheck(q, msg) {
+          state.micMode = "self";
+          $("speakArea").innerHTML = speakAreaHtml();
+          wireSpeak(q);
+          setFb(msg, "");
+        }
+
+        async function onMic(q) {
+          if (state.listening || state.q !== q || q.done) return;
+          state.listening = true;
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+          const mb = $("micBtn");
+          mb.classList.add("listening");
+          mb.querySelector("small").textContent = "はなしてね！";
+          setFb("", "");
+          const res = await listenOnce();
+          state.listening = false;
+          if (state.q !== q || q.done) return;
+          const mb2 = $("micBtn");
+          if (mb2) {
+            mb2.classList.remove("listening");
+            mb2.querySelector("small").textContent = "おして はなそう！";
+          }
+
+          if (res.status === "error" || res.status === "unsupported")
+            return useSelfCheck(
+              q,
+              "マイクが つかえないよ。いってから ボタンを おしてね！",
+            );
+
+          if (res.status === "none") {
+            q.nones++;
+            if (q.nones >= 2)
+              return useSelfCheck(q, "きこえないときは、ボタンを おしてね！");
+            return setFb("きこえなかったよ。もういちど！", "");
+          }
+
+          const heard = $("heard");
+          if (heard) heard.textContent = `“${res.alts[0]}”`;
+          if (heardMatches(res.alts, q.item)) {
+            q.done = true;
+            return hit();
+          }
+          q.tries++;
+          if (q.tries < 2) {
+            setFb("おしい！ もういちど！", "bad");
+            speakText(sayOf(q.item));
+            return;
+          }
+          q.done = true;
+          if (miss()) return;
+          setFb("ざんねん…！", "bad");
+          $("speakArea").innerHTML = `
+      <div class="word-big">${esc(sayOf(q.item))}</div>
+      <div class="btn-row" style="margin-top:6px;"><button class="btn btn-primary btn-big" id="nextBtn">つぎへ ▶</button></div>`;
+          speakText(sayOf(q.item));
+          $("nextBtn").onclick = () => nextQuestion();
+        }
+
+        function onSaid(q) {
+          if (q.done) return;
+          q.done = true;
+          speakText(sayOf(q.item));
+          hit();
+        }
+
+        /* ---- hit / miss ---- */
+        function hit() {
+          state.hits++;
+          playHitSound();
+          setFb(pick(PRAISE), "good");
+          hitMonster();
+          updateHud();
+          setTimeout(() => {
+            if (state.hits >= cfg.hitsPerRound) roundWon();
+            else nextQuestion();
+          }, 1100);
+        }
+
+        function miss() {
+          state.wrongTotal++;
+          state.hearts--;
+          playRoarSound();
+          monsterAttack();
+          updateHud();
+          if (state.hearts <= 0) {
+            setFb("Oh no!", "bad");
+            setTimeout(showGameOver, 1200);
+            return true;
+          }
+          return false;
+        }
+
+        /* ---- effects ---- */
+        function hitMonster() {
+          const burst = $("burst");
+          restartAnim($("monAct"), "hit");
+          if (burst) {
+            burst.textContent = pick(HIT_WORDS);
+            restartAnim(burst, "go");
+          }
+          restartAnim($("heroes"), "cheer");
+        }
+
+        function monsterAttack() {
+          restartAnim($("monAct"), "lunge");
+          restartAnim($("arena"), "shake");
+          restartAnim($("redFlash"), "go");
+          restartAnim($("heroes"), "hurt");
+          const hearts = $("hearts");
+          if (hearts) {
+            const el = hearts.children[state.hearts];
+            if (el) restartAnim(el, "pop");
+          }
+        }
+
+        function swapMonster(n) {
+          const act = $("monAct");
+          act.innerHTML = monImgTag(n, "monImg");
+          const bn = $("bossName");
+          if (bn) bn.textContent = "👹 " + bossNameOf(n);
+          restartAnim(act, "popin");
+        }
+
+        /* ---- round / game flow ---- */
+        function roundWon() {
+          Music.stop();
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+          const panel = $("qPanel");
+          const isFinal = state.round >= rounds().length - 1;
+          state.q = null;
+
+          if (!isFinal) {
+            playRoundClearSound();
+            swapMonster(state.round + 2);
+            panel.innerHTML = `
+        <div class="result-panel">
+          <div class="big">ROUND ${state.round + 1} CLEAR! ⭐</div>
+          <p class="jp center-text" style="margin-bottom:8px;">
+            モンスターが よわく なってきた！<br>
+            つぎも がんばろう！
+          </p>
+          <div class="btn-row" style="margin-top:6px;">
+            <button class="btn btn-primary btn-big" id="nextRoundBtn">
+              Round ${state.round + 2}!<small>つぎへ！</small>
+            </button>
+          </div>
+        </div>`;
+            $("nextRoundBtn").onclick = () => {
+              state.round += 1;
+              state.screen = "explain";
+              render();
+            };
+          } else {
+            playWinFanfare();
+            swapMonster(rounds().length + 1);
+            $("hitCount").textContent = "💥 K.O.!";
+            launchConfetti(30);
+            panel.innerHTML = `
+        <div class="result-panel">
+          <div class="big">YOU WIN! 🎉</div>
+          <p class="jp center-text" style="margin-bottom:8px;">モンスターを やっつけた！ やったね！</p>
+          <div class="btn-row" style="margin-top:6px;">
+            <button class="btn btn-primary btn-big" id="winBtn">Next</button>
+          </div>
+        </div>`;
+            $("winBtn").onclick = () => {
+              state.screen = "victory";
+              render();
+            };
+          }
+        }
+
+        function showGameOver() {
+          Music.stop();
+          playGameOverSound();
+          state.q = null;
+          const panel = $("qPanel");
+          panel.innerHTML = `
+      <div class="result-panel">
+        <div class="big">Oh no! 😵</div>
+        <p class="jp center-text" style="margin-bottom:8px;">
+          ハートが なくなったよ。<br>
+          だいじょうぶ！ もういちど やってみよう！
+        </p>
+        <div class="btn-row" style="margin-top:6px;">
+          <button class="btn btn-primary btn-big" id="retryRoundBtn">Try Again!</button>
+        </div>
+      </div>`;
+          $("retryRoundBtn").onclick = () => startRound(state.round);
+        }
+
+        /* ---------------- 4. victory ---------------- */
+        function launchConfetti(n) {
+          document.querySelector(".confetti")?.remove();
+          const box = document.createElement("div");
+          box.className = "confetti";
+          const bits = ["🎉", "⭐", "🌟", "✨", "🎊", "🍀"];
+          for (let i = 0; i < n; i++) {
+            const s = document.createElement("span");
+            s.textContent = pick(bits);
+            s.style.left = Math.random() * 100 + "%";
+            s.style.animationDuration = 2.5 + Math.random() * 2.5 + "s";
+            s.style.animationDelay = Math.random() * 1.5 + "s";
+            s.style.fontSize = 1.2 + Math.random() * 1.2 + "rem";
+            box.appendChild(s);
+          }
+          document.body.appendChild(box);
+          setTimeout(() => box.remove(), 7000);
+        }
+
+        function renderVictory() {
+          const w = state.wrongTotal;
+          const starCount = w <= 2 ? 3 : w <= 5 ? 2 : 1;
+          const stars = [0, 1, 2]
+            .map((i) => `<span>${i < starCount ? "⭐" : "☆"}</span>`)
+            .join("");
+
+          app.innerHTML = `
+      <div class="victory-title">VICTORY!</div>
+      <img class="victory-mon" src="${monSrc(rounds().length + 1)}" alt="" onerror="this.style.display='none'" />
+      <div class="stars">${stars}</div>
+      <div class="result-row">
+        <img src="${cfg.imgPath}${HERO_A}.png" class="result-icon" alt="" onerror="this.style.display='none'" />
+        <div class="en" style="font-size:1.3rem;text-align:center;">Thank you!</div>
+        <img src="${cfg.imgPath}${HERO_B}.png" class="result-icon" alt="" style="animation-delay:.25s" onerror="this.style.display='none'" />
+      </div>
+      <p class="result-msg">
+        ケビンと サミは モンスターに かったよ。<br>
+        ありがとう！ あなたは ゆうしゃ です！<br>
+        <span class="en">まちがい： ${w} かい</span>
+      </p>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="againBtn">もういちど たたかう</button>
+      </div>
+    `;
+          launchConfetti(40);
+          $("againBtn").onclick = () => {
+            resetAll();
+            state.screen = "study";
+            render();
+          };
+        }
+
+        /* ---------------- start the game ---------------- */
+        function start(userCfg) {
+          cfg = { ...DEFAULTS, ...userCfg };
+          app = $("app");
+          Music.addMuteButton();
+          resetAll();
+          render();
+        }
+
+        return { start };
+      })();
+    </script>
     <script>
       /* Everything that changes from game to game lives here.
          Unit 17 = phonics: c - t - a - h  (cookie, ten, apple, hat) + the words cat and hat.
          "word" = what is shown on the card (the letter or the word).
-         "say"  = what the voice says when the card is tapped (the picture word, never the letter sound).
+         "say"  = what the voice says (always the picture word, e.g. "cookie").
          "key"  = the picture file name (without .png).
+         "heard" = extra spellings the microphone may write down for a child's voice.
          "pool" on a round = which cards that round uses.
-         Round types "letter", "picletter" and "read" need the Unit 17 additions in kinder.js. */
+         Round 1 "hear" : voice says the picture word, child taps the first letter.
+         Round 2 "speak": picture shown, child says the picture word.
+         Round 3 "pick" : picture shown, child taps the matching letter (or the word cat / hat). */
       Kinder.start({
         imgPath: "../images/",
         heading: "もじを おぼえよう！",
         topicJp: "もじ",
+        speakPrompt: "What's this?",
         items: [
-          { word: "c", say: "cookie", key: "c" },
-          { word: "t", say: "ten", key: "10" },
-          { word: "a", say: "apple", key: "a" },
-          { word: "h", say: "hat", key: "h" },
+          {
+            word: "c",
+            say: "cookie",
+            key: "c",
+            heard: ["cookies", "cooky", "cokie", "cooki"],
+          },
+          {
+            word: "t",
+            say: "ten",
+            key: "10",
+            heard: ["tan", "then", "tin", "tenn"],
+          },
+          {
+            word: "a",
+            say: "apple",
+            key: "a",
+            heard: ["apples", "appo", "able"],
+          },
+          {
+            word: "h",
+            say: "hat",
+            key: "h",
+            heard: ["hats", "had", "hut", "hot"],
+          },
           {
             word: "cat",
             key: "cat17",
@@ -55,9 +2845,9 @@
           },
         ],
         rounds: [
-          { type: "letter", pool: ["c", "t", "a", "h"] },
-          { type: "picletter", pool: ["c", "t", "a", "h"] },
-          { type: "read", pool: ["cat", "hat"], prompt: "Read!" },
+          { type: "hear", pool: ["c", "t", "a", "h"] },
+          { type: "speak", pool: ["c", "t", "a", "h"], prompt: "What's this?" },
+          { type: "pick", pool: ["c", "t", "a", "h", "cat", "hat"] },
         ],
       });
     </script>
