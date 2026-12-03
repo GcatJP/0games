@@ -5,7 +5,7 @@
    Needs: kinder.css (same folder)
    Round types:  "listen"  hear a word, tap 1 of 4 pictures
                  "yesno"   1 picture + a spoken word, green Yes / red No
-                 "speak"   "What color?" - the child says the answer
+                 "memory" see 2 pictures for 4 seconds, they flip, hear a word, tap the matching card.
    ============================================================ */
 const Kinder = (() => {
   /* ---------------- defaults (override any of these in a game page) ---------------- */
@@ -18,10 +18,10 @@ const Kinder = (() => {
     monsterSets: ["1mon", "2mon", "3mon", "4mon"], // one is picked at random each game
     bossName: "Monster",
     bossNames: {
-      "1mon": ["Jungle Monster"],
-      "2mon": ["Tree Monster"],
-      "3mon": ["Tiger Monster"],
-      "4mon": ["Godzilla Monster"],
+      "1mon": ["Godzilla Monster"],
+      "2mon": ["House Monster"],
+      "3mon": ["Pink Monster"],
+      "4mon": ["Mushroom Monster"],
     },
     items: [], // [{ word:"red", key:"red", hex:"#e53935", heard:["read"] }]
     rounds: ["listen", "yesno", "speak"], // or objects: { type:"speak", prompt:"What color?", lines:[...], say:"..." }
@@ -63,6 +63,18 @@ const Kinder = (() => {
       ],
       say: "えと おとは おなじ？ おなじ なら みどりの イエス。 ちがう なら あかい ノー。",
     },
+        memory: {
+      icon: "🃏",
+      short: "おぼえて えらぶ",
+      title: "🃏 Remember!",
+      lines: [
+        "ふたつの えを よく みてね！",
+        "カードが うらがえしに なるよ。",
+        "おとを きいて、おなじ カードを タップ！",
+        "ちがうと モンスターが こうげき！",
+      ],
+      say: "ふたつの えを よく みてね。 カードが うらがえしに なるよ。 おとを きいて、おなじ カードを タップ！ ちがうと モンスターが こうげき！",
+    },
     speak: {
       icon: "🎤",
       short: "はなす",
@@ -96,8 +108,14 @@ const Kinder = (() => {
   const esc = (s) =>
     String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-  const rounds = () => cfg.rounds.map((r) => (typeof r === "string" ? { type: r } : r));
-
+    /* "speak" (old speaking round) and "memory" both become the memory game.
+     Any prompt / lines / say written in the game files for that round is ignored. */
+  const rounds = () =>
+    cfg.rounds.map((r) => {
+      const t = typeof r === "string" ? r : r.type;
+      if (t === "speak" || t === "memory") return { type: "memory" };
+      return typeof r === "string" ? { type: r } : r;
+    });
   function roundInfo(rd) {
     const base = ROUND_BASE[rd.type] || ROUND_BASE.listen;
     const info = { ...base };
@@ -683,6 +701,16 @@ const Kinder = (() => {
           <div class="demo-btn no">No! ✕</div>
         </div>
       </div>`;
+          if (type === "memory") {
+      const b = its[1] || a;
+      return `<div class="demo">
+        <div class="demo-tile">${pic(a)}</div>
+        <div class="demo-tile">${pic(b)}</div>
+        <div class="demo-arrow">➜</div>
+        <div class="demo-tile mem-demo-back">❓</div>
+        <div class="demo-tile mem-demo-back pick">❓<span class="demo-hand">👆</span></div>
+      </div>`;
+    }
     if (type === "speak")
       return `<div class="demo">
         <div class="demo-tile big">${pic(a)}</div>
@@ -828,6 +856,10 @@ const Kinder = (() => {
       h.push(isYes);
       return { type: "yesno", item, isYes, asked: isYes || !others.length ? item : pick(others) };
     }
+        if (rd.type === "memory") {
+      const other = pick(others.length ? others : items);
+      return { type: "memory", item, other, cards: shuffle([item, other]) };
+    }
     return { type: "speak", item, prompt: rd.prompt || cfg.speakPrompt };
   }
 
@@ -840,6 +872,19 @@ const Kinder = (() => {
   }
 
   function questionHtml(q) {
+    if (q.type === "memory")
+      return `
+        <p class="question-jp spaced" id="memMsg">👀 カードを よく みてね！</p>
+        <div class="mem-timer" id="memTimer"></div>
+        <div class="mem-row">
+          ${q.cards
+            .map(
+              (c, i) =>
+                `<div class="mem-card" data-i="${i}"><div class="mem-inner"><div class="mem-face mem-front">${pic(c)}</div><div class="mem-face mem-back">❓</div></div></div>`,
+            )
+            .join("")}
+        </div>
+        <div id="memBox"></div>`;
     if (q.type === "listen")
       return `
         <p class="question-jp spaced">おとを きいて、えを タップ！</p>
@@ -880,6 +925,7 @@ const Kinder = (() => {
     q.tries = 0;
     q.nones = 0;
     q.done = false;
+    q.ready = false;
     state.q = q;
     state.listening = false;
     const panel = $("qPanel");
@@ -887,6 +933,7 @@ const Kinder = (() => {
     panel.querySelectorAll(".speak-btn").forEach((b) => {
       b.onclick = () => speakText(b.dataset.say);
     });
+    if (q.type === "memory") return startMemory(q);
     if (q.type === "speak") wireSpeak(q);
     else panel.querySelectorAll(".opt-btn").forEach((b) => (b.onclick = () => onAnswer(b, q)));
     const auto = q.type === "listen" ? q.item.word : q.type === "yesno" ? q.asked.word : q.prompt;
@@ -895,6 +942,66 @@ const Kinder = (() => {
     }, 300);
   }
 
+  /* ---- memory round: look 4 seconds, cards flip, hear a word, pick the card ---- */
+  function startMemory(q) {
+    const cards = [...document.querySelectorAll(".mem-card")];
+    const timerEl = $("memTimer");
+    const msg = $("memMsg");
+    let left = 4;
+    const tick = () => {
+      if (state.q !== q) return;
+      if (left > 0) {
+        timerEl.textContent = "⏳ " + left;
+        left--;
+        setTimeout(tick, 1000);
+        return;
+      }
+      timerEl.textContent = "";
+      cards.forEach((c) => c.classList.add("hidden"));
+      setTimeout(() => {
+        if (state.q !== q) return;
+        msg.textContent = "おとを きいて、おなじ カードを タップ！";
+        $("memBox").innerHTML = `<button class="speak-btn big" id="memSay" aria-label="Listen">🔊</button>`;
+        $("memSay").onclick = () => speakText(q.item.word);
+        cards.forEach((c) => (c.onclick = () => onMemPick(c, q)));
+        q.ready = true;
+        speakText(q.item.word);
+      }, 700);
+    };
+    setTimeout(tick, 400);
+  }
+
+  function onMemPick(card, q) {
+    if (q.done || !q.ready || state.q !== q) return;
+    q.done = true;
+    const cards = [...document.querySelectorAll(".mem-card")];
+    cards.forEach((c) => (c.onclick = null));
+    const chosen = q.cards[Number(card.dataset.i)];
+
+    if (chosen === q.item) {
+      card.classList.remove("hidden");
+      card.classList.add("correct");
+      return hit();
+    }
+
+    /* wrong card: it flips over to show the first (strongest) monster, which attacks */
+    card.querySelector(".mem-front").innerHTML = monImgTag(1);
+    card.classList.remove("hidden");
+    card.classList.add("wrong");
+    if (miss()) return;
+    setFb("ざんねん…！", "bad");
+    setTimeout(() => {
+      if (state.q !== q) return;
+      const right = cards.find((c) => q.cards[Number(c.dataset.i)] === q.item);
+      if (right) {
+        right.classList.remove("hidden");
+        right.classList.add("correct");
+      }
+      speakText(q.item.word);
+      $("memBox").innerHTML = `<div class="btn-row" style="margin-top:6px;"><button class="btn btn-primary btn-big" id="memNext">つぎへ ▶</button></div>`;
+      $("memNext").onclick = () => nextQuestion();
+    }, 900);
+  }
   /* picture buttons + Yes / No */
   function onAnswer(btn, q) {
     if (q.done) return;

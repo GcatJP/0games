@@ -1597,3 +1597,90 @@ p.jp {
     display: none;
   }
 }
+/* ============================================================
+   round 3: memory flip game
+   ============================================================ */
+.mem-timer {
+  text-align: center;
+  font-family: var(--font-chalk);
+  font-size: 1.6rem;
+  color: var(--heading);
+  min-height: 1.5em;
+}
+.mem-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 8px 0 12px;
+}
+.mem-card {
+  width: clamp(120px, 38vw, 165px);
+  height: clamp(110px, 34vw, 150px);
+  perspective: 700px;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.mem-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+}
+.mem-card.hidden .mem-inner {
+  transform: rotateY(180deg);
+}
+.mem-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border: 4px solid #333;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: #fff3d6;
+  box-shadow: 0 4px 0 #333;
+}
+.mem-face img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.mem-face .color-swatch {
+  width: 76px;
+  height: 76px;
+}
+.mem-face .cat-emoji {
+  font-size: 3.4rem;
+}
+.mem-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(135deg, #d6303f, #8b1a2b);
+  color: #ffd23f;
+  font-family: var(--font-chalk);
+  font-weight: 900;
+  font-size: 3.4rem;
+}
+.mem-card.correct .mem-front {
+  border-color: #256b32;
+  background: #e3f6e6;
+  box-shadow: 0 0 0 5px var(--yellow-btn), 0 4px 0 #333;
+}
+.mem-card.wrong .mem-front {
+  border-color: #a12c22;
+  background: #ffe0dc;
+}
+.mem-card.hidden:active .mem-inner {
+  transform: rotateY(180deg) scale(0.94);
+}
+.mem-demo-back {
+  background: linear-gradient(135deg, #d6303f, #8b1a2b);
+  color: #ffd23f;
+  font-family: var(--font-chalk);
+  font-size: 1.8rem;
+}
