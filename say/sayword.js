@@ -16,7 +16,7 @@ const SayWord = (() => {
   const DEFAULTS = {
     imgPath: "../images/",
     items: [], // [{ word:"red", key:"red", hex:"#e53935", heard:["read"], prompt:"What color?" }]  (or emoji:"🍎")
-    repeats: 2, // every word is asked this many times (6 words x 2 = 12 questions)
+    repeats: 1, // every word is asked this many times (6 words x 2 = 12 questions)
     tries: 1, // 1 = one chance per question
     prompt: "What color?", // the English question (an item's own prompt overrides this)
     topicJp: "いろ", // used in the instructions
@@ -219,29 +219,9 @@ const SayWord = (() => {
   }
   function playFanfare() {
     const t = getCtx().currentTime;
-    /* melody: [seconds, frequency, length] - a bouncy C-major tune */
-    const melody = [
-      [0.0, 523.25, 0.16],
-      [0.16, 659.25, 0.16],
-      [0.32, 783.99, 0.16],
-      [0.48, 1046.5, 0.3],
-      [0.84, 783.99, 0.14],
-      [0.98, 1046.5, 0.14],
-      [1.12, 1318.51, 0.34],
-      [1.56, 1174.66, 0.16],
-      [1.72, 1318.51, 0.16],
-      [1.88, 1567.98, 0.22],
-    ];
-    melody.forEach(([s, f, d]) => tone(f, t + s, d, 0.22));
-    /* bouncy bass underneath */
-    [[0.0, 261.63], [0.48, 196.0], [0.98, 261.63], [1.56, 196.0]].forEach(([s, f]) =>
-      tone(f, t + s, 0.4, 0.16),
-    );
-    /* big happy final chord */
-    [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((f) => tone(f, t + 2.15, 1.1, 0.14));
-    tone(130.81, t + 2.15, 1.1, 0.18);
-    /* sparkles on top */
-    for (let i = 0; i < 8; i++) tone(2093 + (i % 3) * 262, t + 2.2 + i * 0.09, 0.18, 0.05, "sine");
+    const notes = [523.25, 523.25, 659.25, 783.99, 1046.5, 1318.51, 1046.5, 1318.51, 1567.98];
+    const times = [0, 0.15, 0.3, 0.45, 0.6, 0.8, 1.0, 1.15, 1.35];
+    notes.forEach((f, i) => tone(f, t + times[i], 0.35, 0.22));
   }
 
   function launchConfetti(n) {
@@ -507,9 +487,7 @@ const SayWord = (() => {
           <button class="btn pulse" id="againBtn">もういちど<small>Play again</small></button>
         </div>
       </div>`;
-        setTimeout(() => {
-      if (state.screen === "result") speakText(starCount === 3 ? "Great job!" : "Good job!");
-    }, 2600);
+    speakText(starCount === 3 ? "Great job!" : "Good job!");
     $("againBtn").onclick = () => startGame();
   }
 
