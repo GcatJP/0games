@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#c03a0a" />
+    <title>Unit 17</title>
+    <link rel="stylesheet" href="kinder.css" />
+  </head>
+  <body>
+    <div class="sun"></div>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <a class="back-btn" href="index.html">← Back</a>
+    <h1 class="page-title">Unit 17</h1>
+
+    <div id="app"></div>
+
+    <script src="kinder.js"></script>
+    <script>
+      /* Everything that changes from game to game lives here.
+         Unit 17 = phonics: c - t - a - h  (cookie, ten, apple, hat) + the words cat and hat.
+         "word" = what is shown on the card (the letter or the word).
+         "say"  = what the voice says when the card is tapped (the picture word, never the letter sound).
+         "key"  = the picture file name (without .png).
+         "pool" on a round = which cards that round uses.
+         Round types "letter", "picletter" and "read" need the Unit 17 additions in kinder.js. */
+      Kinder.start({
+        imgPath: "../images/",
+        heading: "もじを おぼえよう！",
+        topicJp: "もじ",
+        items: [
+          { word: "c", say: "cookie", key: "c" },
+          { word: "t", say: "ten", key: "10" },
+          { word: "a", say: "apple", key: "a" },
+          { word: "h", say: "hat", key: "h" },
+          {
+            word: "cat",
+            key: "cat17",
+            heard: ["cats", "kat", "cut", "cot", "cap", "kit"],
+          },
+          {
+            word: "hat",
+            key: "hat",
+            heard: ["hats", "had", "hut", "hot", "at"],
+          },
+        ],
+        rounds: [
+          { type: "letter", pool: ["c", "t", "a", "h"] },
+          { type: "picletter", pool: ["c", "t", "a", "h"] },
+          { type: "read", pool: ["cat", "hat"], prompt: "Read!" },
+        ],
+      });
+    </script>
+  </body>
+</html>

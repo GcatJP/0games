@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#c03a0a" />
+    <title>Unit 20</title>
+    <link rel="stylesheet" href="kinder.css" />
+  </head>
+  <body>
+    <div class="sun"></div>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <a class="back-btn" href="index.html">← Back</a>
+    <h1 class="page-title">Unit 20</h1>
+
+    <div id="app"></div>
+
+    <script src="kinder.js"></script>
+    <script>
+      /* Everything that changes from game to game lives here.
+         Unit 20 = review: 6 words picked at random from units 11-19.
+         "key" = the picture file name (without .png).
+         "heard" = extra spellings the microphone may write down for a child's voice. */
+      Kinder.start({
+        imgPath: "../images/",
+        heading: "ことばを ふくしゅうしよう！",
+        topicJp: "ことば",
+        speakPrompt: "What's this?",
+        items: [
+          { word: "pants", key: "pants", heard: ["pance", "pens", "punts"] },
+          { word: "chips", key: "chips", heard: ["chip", "ship", "cheap"] },
+          { word: "brother", key: "bro", heard: ["bro", "bruder", "bother"] },
+          {
+            word: "dance",
+            key: "dance",
+            heard: ["dancing", "dans", "dunce", "dancer"],
+          },
+          {
+            word: "spider",
+            key: "spider",
+            heard: ["spiders", "spy der", "spied her"],
+          },
+          {
+            word: "present",
+            key: "gift",
+            heard: ["presents", "gift", "prezent"],
+          },
+        ],
+        rounds: ["listen", "yesno", { type: "speak", prompt: "What's this?" }],
+      });
+    </script>
+  </body>
+</html>

@@ -52,7 +52,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px 14px 60px;
+   padding: calc(20px + env(safe-area-inset-top, 0px)) 14px 60px;
 }
 
 h1.page-title {
@@ -67,7 +67,7 @@ h1.page-title {
 
 .back-btn {
   position: fixed;
-  top: 16px;
+   top: calc(10px + env(safe-area-inset-top, 0px));
   left: 16px;
   font-family: var(--font-chalk);
   font-weight: 700;

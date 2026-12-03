@@ -12,7 +12,7 @@ const Kinder = (() => {
   const DEFAULTS = {
     imgPath: "../images/", // where the pictures live
     hearts: 5,
-    hitsPerRound: 5, // shorter rounds for little kids
+    hitsPerRound: 6, // shorter rounds for little kids
     optionCount: 4, // pictures in the "listen" round
     monsterPrefix: "1mon",
     monsterSets: ["1mon", "2mon", "3mon", "4mon"], // one is picked at random each game
@@ -326,6 +326,26 @@ const Kinder = (() => {
         leadEvery: 1,
         drums: "full",
       },
+            "halloween-story": {
+        bpm: 84,
+        roots: [45, 46, 45, 44],
+        chords: [[57, 60, 64], [58, 62, 65], [57, 60, 64], [56, 59, 62]],
+        bassType: "triangle",
+        leadType: "sine",
+        leadEvery: 2,
+        drums: "sparse",
+      },
+      "halloween-battle": {
+        bpm: 128,
+        roots: [45, 46, 45, 51],
+        chords: [[57, 60, 64], [58, 62, 65], [57, 60, 64], [51, 54, 57]],
+        bassType: "sawtooth",
+        leadType: "square",
+        leadEvery: 1,
+        drums: "full",
+      },
+           "christmas-story": { bpm: 92, bars: "CCCCFCCGCCCCFCGC", fixedBpm: true },
+      "christmas-battle": { bpm: 112, bars: "CCCCFCCGCCCCFCGC", fixedBpm: true, bells: true },
     };
     let master = null, timer = null, step = 0, nextTime = 0;
     let cur = null, key = null, wanted = null, muted = false, noiseBuf = null;
@@ -388,9 +408,23 @@ const Kinder = (() => {
       src.start(t);
       src.stop(t + dur + 0.02);
     }
-
+    const BAR_CH = {
+      C: { root: 48, tri: [60, 64, 67] },
+      F: { root: 41, tri: [57, 60, 65] },
+      G: { root: 43, tri: [59, 62, 67] },
+    };
+    function playBars(s, t) {
+      const c = BAR_CH[cur.bars[Math.floor(s / 8)]];
+      const p = s % 8;
+      const beat = 60 / cur.bpm;
+      if (p === 0) note(mtof(c.root), t, beat * 1.4, 0.15, "sine");
+      if (p === 2 || p === 6) c.tri.forEach((m) => note(mtof(m), t, beat * 0.7, 0.05, "triangle"));
+      if (p === 4) note(mtof(c.root + 7), t, beat * 1.2, 0.11, "sine");
+      if (cur.bells && p % 2 === 0) noiseHit(t, 0.05, 0.03, 7000);
+    }
     const ARP = [0, 1, 2, 1, 0, 1, 2, 2];
     function playStep(s, t) {
+            if (cur.bars) return playBars(s, t);
       const bar = Math.floor(s / 8);
       const p = s % 8;
       const beat = 60 / cur.bpm / 2;
@@ -417,15 +451,15 @@ const Kinder = (() => {
       while (nextTime < ctx.currentTime + 0.2) {
         playStep(step, nextTime);
         nextTime += 60 / cur.bpm / 2;
-        step = (step + 1) % STEPS;
+             step = (step + 1) % (cur.bars ? cur.bars.length * 8 : STEPS);
       }
     }
     function begin(req) {
       const k = req.name + ":" + (req.bpm || "");
       if (key === k && timer) return;
       clearInterval(timer);
-      cur = { ...TRACKS[req.name] };
-      if (req.bpm) cur.bpm = req.bpm;
+            cur = { ...(TRACKS[(cfg.musicTheme ? cfg.musicTheme + "-" : "") + req.name] || TRACKS[req.name]) };
+           if (req.bpm && !cur.fixedBpm) cur.bpm = req.bpm;
       key = k;
       step = 0;
       nextTime = getCtx().currentTime + 0.5; // lets the fight sting play first
@@ -465,7 +499,7 @@ const Kinder = (() => {
       mb.textContent = "🎵";
       mb.setAttribute("aria-label", "Music on/off");
       mb.style.cssText =
-        "position:fixed;top:16px;right:16px;z-index:10;font-size:1.1rem;background:#ffd600;border:3px solid #333;border-radius:999px;padding:6px 12px;box-shadow:0 3px 0 #333;cursor:pointer;";
+        "position:fixed;top:calc(16px + env(safe-area-inset-top, 0px));right:16px;z-index:10;font-size:1.1rem;background:#ffd600;border:3px solid #333;border-radius:999px;padding:6px 12px;box-shadow:0 3px 0 #333;cursor:pointer;";
       mb.onclick = () => {
         muted = !muted;
         if (master) master.gain.value = muted ? 0 : VOL;

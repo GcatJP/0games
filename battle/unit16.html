@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#c03a0a" />
+    <title>Unit 16</title>
+    <link rel="stylesheet" href="kinder.css" />
+  </head>
+  <body>
+    <div class="sun"></div>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <a class="back-btn" href="index.html">← Back</a>
+    <h1 class="page-title">Unit 16</h1>
+
+    <div id="app"></div>
+
+    <script src="kinder.js"></script>
+    <script>
+      /* Everything that changes from game to game lives here.
+         "key" = the picture file name (without .png).
+         "heard" = extra spellings the microphone may write down for a child's voice. */
+      Kinder.start({
+        imgPath: "../images/",
+        heading: "どうさを おぼえよう！",
+        topicJp: "どうさ",
+        speakPrompt: "What's he doing?",
+        items: [
+          {
+            word: "run",
+            key: "run",
+            heard: ["ran", "rum", "won", "one", "rand"],
+          },
+          { word: "jump", key: "jump", heard: ["jam", "jumping", "chump"] },
+          {
+            word: "walk",
+            key: "walk",
+            heard: ["walking", "walked", "woke", "wok"],
+          },
+          { word: "stand", key: "stand", heard: ["standing", "stan", "stend"] },
+          {
+            word: "sit",
+            key: "sit",
+            heard: ["sat", "set", "seat", "sip", "sitting"],
+          },
+          {
+            word: "dance",
+            key: "dance",
+            heard: ["dancing", "dans", "dunce", "dancer"],
+          },
+        ],
+        rounds: [
+          "listen",
+          "yesno",
+          { type: "speak", prompt: "What's he doing?" },
+        ],
+      });
+    </script>
+  </body>
+</html>

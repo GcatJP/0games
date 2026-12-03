@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#c03a0a" />
+    <title>Unit 9</title>
+    <link rel="stylesheet" href="kinder.css" />
+  </head>
+  <body>
+    <div class="sun"></div>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <a class="back-btn" href="index.html">← Back</a>
+    <h1 class="page-title">Unit 9</h1>
+
+    <div id="app"></div>
+
+    <script src="kinder.js"></script>
+    <script>
+      /* Everything that changes from game to game lives here.
+         "key" = the picture file name (without .png).
+         "heard" = extra spellings the microphone may write down for a child's voice. */
+      Kinder.start({
+        imgPath: "../images/",
+        heading: "のりものを おぼえよう！",
+        topicJp: "のりもの",
+        speakPrompt: "What's this?",
+        items: [
+          { word: "car", key: "car", heard: ["card", "cart", "care", "kar"] },
+          { word: "bus", key: "bus", heard: ["boss", "buzz", "bass"] },
+          { word: "train", key: "train", heard: ["trains", "chain"] },
+          {
+            word: "airplane",
+            key: "plane",
+            heard: ["plane", "air plane", "aeroplane", "airplanes"],
+          },
+          { word: "truck", key: "truck", heard: ["track", "tuck", "trucks"] },
+          { word: "boat", key: "boat", heard: ["boats", "bought", "bot"] },
+        ],
+        rounds: ["listen", "yesno", { type: "speak", prompt: "What's this?" }],
+      });
+    </script>
+  </body>
+</html>

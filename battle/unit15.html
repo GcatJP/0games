@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#c03a0a" />
+    <title>Unit 15</title>
+    <link rel="stylesheet" href="kinder.css" />
+  </head>
+  <body>
+    <div class="sun"></div>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <a class="back-btn" href="index.html">← Back</a>
+    <h1 class="page-title">Unit 15</h1>
+
+    <div id="app"></div>
+
+    <script src="kinder.js"></script>
+    <script>
+      /* Everything that changes from game to game lives here.
+         "key" = the picture file name (without .png).
+         "heard" = extra spellings the microphone may write down for a child's voice. */
+      Kinder.start({
+        imgPath: "../images/",
+        heading: "ひとを おぼえよう！",
+        topicJp: "ひと",
+        speakPrompt: "Who's this?",
+        items: [
+          {
+            word: "mom",
+            key: "mom",
+            heard: ["mum", "mam", "mama", "mommy", "mother"],
+          },
+          {
+            word: "dad",
+            key: "dad",
+            heard: ["daddy", "father", "dead", "dud"],
+          },
+          { word: "brother", key: "bro", heard: ["bro", "bruder", "bother"] },
+          { word: "sister", key: "sis", heard: ["sis", "sitter", "sistah"] },
+          {
+            word: "grandma",
+            key: "ma",
+            heard: ["grandmother", "grand ma", "granma", "grandmom", "grammar"],
+          },
+          {
+            word: "teacher",
+            key: "pa",
+            heard: ["teach", "techer", "tea cher", "teachers"],
+          },
+        ],
+        rounds: ["listen", "yesno", { type: "speak", prompt: "Who's this?" }],
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#c03a0a" />
+    <title>Unit 8</title>
+    <link rel="stylesheet" href="kinder.css" />
+  </head>
+  <body>
+    <div class="sun"></div>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <a class="back-btn" href="index.html">← Back</a>
+    <h1 class="page-title">Unit 8</h1>
+
+    <div id="app"></div>
+
+    <script src="kinder.js"></script>
+    <script>
+      /* Everything that changes from game to game lives here.
+         "key" = the picture file name (without .png).
+         "heard" = extra spellings the microphone may write down for a child's voice. */
+      Kinder.start({
+        imgPath: "../images/",
+        heading: "そとの ものを おぼえよう！",
+        topicJp: "そとの もの",
+        speakPrompt: "What's this?",
+        items: [
+          { word: "house", key: "house", heard: ["houses", "how s", "haus"] },
+          { word: "flower", key: "flower", heard: ["flowers", "flour"] },
+          { word: "tree", key: "tree", heard: ["three", "tea", "tri"] },
+          { word: "sun", key: "sun8", heard: ["son", "sunny", "some", "sung"] },
+          {
+            word: "butterfly",
+            key: "butterfly",
+            heard: ["butter fly", "buttafly"],
+          },
+          { word: "moon", key: "moon", heard: ["moom", "mun"] },
+        ],
+        rounds: ["listen", "yesno", { type: "speak", prompt: "What's this?" }],
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#c03a0a" />
+    <title>Unit 18</title>
+    <link rel="stylesheet" href="kinder.css" />
+  </head>
+  <body>
+    <div class="sun"></div>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <a class="back-btn" href="index.html">← Back</a>
+    <h1 class="page-title">Unit 18</h1>
+
+    <div id="app"></div>
+
+    <script src="kinder.js"></script>
+    <script>
+      /* Everything that changes from game to game lives here.
+         "key" = the picture file name (without .png).
+         "heard" = extra spellings the microphone may write down for a child's voice.
+         musicTheme: "halloween" = spooky music (needs the halloween tracks in kinder.js). */
+      Kinder.start({
+        imgPath: "../images/",
+        musicTheme: "halloween",
+        heading: "ハロウィンを おぼえよう！",
+        topicJp: "ハロウィンの ことば",
+        speakPrompt: "What's this?",
+        items: [
+          {
+            word: "vampire",
+            key: "vampire",
+            heard: ["vampires", "vam pire", "bampire"],
+          },
+          {
+            word: "witch",
+            key: "witch",
+            heard: ["which", "watch", "wish", "wich"],
+          },
+          {
+            word: "monster",
+            key: "m1",
+            heard: ["monsters", "monstar", "mon star"],
+          },
+          {
+            word: "ghost",
+            key: "ghost",
+            heard: ["ghosts", "coast", "most", "gost"],
+          },
+          {
+            word: "spider",
+            key: "spider",
+            heard: ["spiders", "spy der", "spied her"],
+          },
+          {
+            word: "pumpkin",
+            key: "pumpkin",
+            heard: ["pumpkins", "pump kin", "punkin", "pampkin"],
+          },
+        ],
+        rounds: ["listen", "yesno", { type: "speak", prompt: "What's this?" }],
+      });
+    </script>
+  </body>
+</html>
