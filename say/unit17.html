@@ -789,13 +789,11 @@
           answer: "hat",
         },
       ];
-      const SHUFFLE_AFTER_FIRST = false; // true = shuffle questions 2-6 each game
 
       const TASK_TEXT = {
         letter: ["Type the FIRST LETTER", "さいしょの もじを うってね！"],
         word: ["Type the WORD", "ことばを うってね！"],
       };
-      const PLACEHOLDER = { letter: "a", word: "type here..." };
 
       /* ---------------- sound effects ---------------- */
       let audioCtx = null;
@@ -971,7 +969,7 @@
           `${currentIndex + 1} / ${gameQuestions.length}`;
         $("task").innerHTML =
           `${TASK_TEXT[q.type][0]}<small>${TASK_TEXT[q.type][1]}</small>`;
-        answerInput.placeholder = PLACEHOLDER[q.type];
+        answerInput.placeholder = q.hint ? q.answer : "";
         answerInput.maxLength = q.type === "letter" ? 1 : 12;
         feedback.textContent = "";
         feedback.className = "feedback";
@@ -1054,9 +1052,10 @@
       }
 
       function newGame() {
-        gameQuestions = SHUFFLE_AFTER_FIRST
-          ? [QUESTIONS[0], ...shuffle(QUESTIONS.slice(1))]
-          : QUESTIONS.slice();
+        gameQuestions = [
+          ...QUESTIONS.map((q) => ({ ...q, hint: true })),
+          ...QUESTIONS.map((q) => ({ ...q, hint: false })),
+        ];
         currentIndex = 0;
         tries = 0;
         $("overlay").classList.remove("show");
@@ -1087,8 +1086,7 @@
       });
 
       /* first screen behind the example popup */
-      gameQuestions = QUESTIONS.slice();
-      loadQuestion();
+      newGame();
     </script>
   </body>
 </html>
