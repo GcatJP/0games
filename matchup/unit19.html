@@ -12,15 +12,16 @@
       name="apple-mobile-web-app-status-bar-style"
       content="black-translucent"
     />
-    <meta name="theme-color" content="#c03a0a" />
+    <meta name="theme-color" content="#0f5132" />
     <title>Adventure Island Match-Up!</title>
     <style>
       :root {
         --sand: #f6e3b4;
         --sand-dark: #e8c988;
         --ocean-deep: #0e6e6e;
-        --ocean: #8b1a2b; /* dark red */
+        --ocean: #9e0b22; /* dark Christmas red */
         --ocean-light: #d6303f; /* bright red */
+        --pine: #0f5132; /* pine green */
         --coral: #ff7b54;
         --sun: #ffd23f;
         --ink: #0b3d3a;
@@ -36,7 +37,7 @@
       html {
         width: 100%;
         height: 100%;
-        background-color: #c03a0a;
+        background-color: #0f5132;
       }
 
       body {
@@ -47,11 +48,11 @@
         left: 0;
         width: 100%;
         overflow: hidden;
-        background-color: #c03a0a;
+        background-color: #0f5132;
         background-image: radial-gradient(
           ellipse at center top,
-          #e85a1a,
-          #c03a0a
+          #1e8a52,
+          #0a3d26
         );
         background-repeat: no-repeat;
         background-size: 100% 100%;
@@ -59,6 +60,32 @@
         color: var(--ink);
       }
 
+      /* falling snow */
+      body::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(circle, #fff 1.5px, transparent 2px),
+          radial-gradient(circle, #fff 1px, transparent 1.5px);
+        background-size:
+          90px 90px,
+          55px 55px;
+        background-position:
+          0 0,
+          20px 30px;
+        opacity: 0.75;
+        pointer-events: none;
+        z-index: 0;
+        animation: snowfall 12s linear infinite;
+      }
+      @keyframes snowfall {
+        to {
+          background-position:
+            0 90px,
+            20px 85px;
+        }
+      }
       /* decorative */
       .sun {
         position: absolute;
@@ -169,7 +196,8 @@
           "Chalkboard SE", "Comic Sans MS", "Segoe Print", sans-serif;
         font-size: clamp(16px, 5.5vw, 50px);
         color: var(--sun);
-        -webkit-text-stroke: 1px #4a0e14;
+        -webkit-text-stroke: 1px #7a0a1c;
+        text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
         white-space: nowrap;
       }
 
@@ -279,16 +307,31 @@
         overflow: hidden;
       }
       .face-back {
-        background: repeating-linear-gradient(
-          135deg,
-          var(--ocean) 0px,
-          var(--ocean) 10px,
-          var(--ocean-light) 10px,
-          var(--ocean-light) 20px
-        );
-        border: 2.5px solid orange;
-        box-shadow: 0 3px 0 rgba(0, 0, 0, 0.14);
-        color: #ffd23f;
+        background:
+          linear-gradient(
+            90deg,
+            transparent 42%,
+            var(--sun) 42%,
+            var(--sun) 58%,
+            transparent 58%
+          ),
+          linear-gradient(
+            0deg,
+            transparent 42%,
+            var(--sun) 42%,
+            var(--sun) 58%,
+            transparent 58%
+          ),
+          repeating-linear-gradient(
+            135deg,
+            var(--ocean) 0px,
+            var(--ocean) 10px,
+            var(--ocean-light) 10px,
+            var(--ocean-light) 20px
+          );
+        border: 2.5px solid #fff;
+        box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+        color: #fff;
         font-family:
           "Chalkboard SE", "Comic Sans MS", "Segoe Print", sans-serif;
         font-weight: bold;
@@ -306,7 +349,7 @@
       }
       .face-front {
         background: var(--white);
-        border: 2.5px solid var(--sun);
+        border: 3px solid var(--pine);
         transform: rotateY(180deg);
         box-shadow: 0 3px 0 rgba(0, 0, 0, 0.1);
         padding: 8%;

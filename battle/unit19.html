@@ -1146,9 +1146,9 @@
    Round 3: "What is it?" - the child says the word
    ============================================================ */
       var CFG = {
-        imgPath: "images/", // folder with santa.png, reindeer.png ...
-        heroA: "christmaskevin",
-        heroB: "christmassami",
+        imgPath: "../images/", // folder with santa.png, reindeer.png ...
+        heroA: "christmassami",
+        heroB: "christmaskevin",
         hearts: 5,
         hitsPerRound: 6,
         speakPrompt: "What is it?",
@@ -2009,7 +2009,7 @@
         S.yn = [];
         S.q = null;
         S.listening = false;
-        Music.play([112, 120, 128][r] || 128);
+        Music.play([100, 125, 150][r] || 150);
         renderBattle();
         sfx.fight();
         nextQ();

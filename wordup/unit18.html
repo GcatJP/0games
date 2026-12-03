@@ -12,19 +12,19 @@
       name="apple-mobile-web-app-status-bar-style"
       content="black-translucent"
     />
-    <meta name="theme-color" content="#c03a0a" />
+    <meta name="theme-color" content="#1a0b2e" />
     <title>Adventure Island Listen &amp; Choose!</title>
     <style>
       :root {
         --sand: #f6e3b4;
         --sand-dark: #e8c988;
-        --ocean-deep: #0e6e6e;
-        --ocean: #8b1a2b; /* dark red */
-        --ocean-light: #d6303f; /* bright red */
-        --coral: #ff7b54;
-        --sun: #ffd23f;
-        --ink: #0b3d3a;
-        --white: #fffdf8;
+        --ocean-deep: #2a1245; /* deep purple (text) */
+        --ocean: #2a1245; /* dark purple */
+        --ocean-light: #4b2275; /* lighter purple */
+        --coral: #ff7518; /* pumpkin orange */
+        --sun: #ff9a2e; /* glow orange */
+        --ink: #1a0b2e;
+        --white: #fff4e0; /* candle-light cream */
       }
 
       * {
@@ -36,7 +36,7 @@
       html {
         width: 100%;
         height: 100%;
-        background-color: #c03a0a;
+        background-color: #1a0b2e;
       }
 
       body {
@@ -47,11 +47,11 @@
         left: 0;
         width: 100%;
         overflow: hidden;
-        background-color: #c03a0a;
+        background-color: #1a0b2e;
         background-image: radial-gradient(
           ellipse at center top,
-          #e85a1a,
-          #c03a0a
+          #4b2275,
+          #1a0b2e 70%
         );
         background-repeat: no-repeat;
         background-size: 100% 100%;
@@ -67,14 +67,14 @@
         width: clamp(40px, 8vw, 72px);
         height: clamp(40px, 8vw, 72px);
         border-radius: 50%;
-        background: radial-gradient(circle at 35% 35%, #ffefae, var(--sun) 70%);
-        box-shadow: 0 0 24px 8px rgba(255, 210, 63, 0.5);
+        background: radial-gradient(circle at 35% 35%, #fffbe0, #f5e6a8 70%);
+        box-shadow: 0 0 28px 10px rgba(245, 230, 168, 0.4);
         pointer-events: none;
         z-index: 0;
       }
       .cloud {
         position: absolute;
-        background: rgba(255, 255, 255, 0.82);
+        background: rgba(140, 100, 190, 0.3);
         border-radius: 50px;
         pointer-events: none;
         z-index: 0;
@@ -148,14 +148,15 @@
         font-family:
           "Chalkboard SE", "Comic Sans MS", "Segoe Print", sans-serif;
         font-size: clamp(16px, 5.5vw, 50px);
-        color: var(--sun);
-        -webkit-text-stroke: 1px #4a0e14;
+        color: #ff9a2e;
+        -webkit-text-stroke: 1px #0d0518;
+        text-shadow: 0 0 12px rgba(255, 117, 24, 0.7);
         white-space: nowrap;
       }
 
       .pill {
         background: var(--white);
-        border: 2.5px solid var(--ocean);
+        border: 2.5px solid #ff7518;
         border-radius: 999px;
         padding: 3px 9px;
         font-weight: bold;
@@ -174,14 +175,14 @@
         white-space: nowrap;
         font-weight: bold;
         cursor: pointer;
-        box-shadow: 0 3px 0 #c2522f;
+        box-shadow: 0 3px 0 #a84a08;
         font-family: inherit;
         flex-shrink: 0;
         text-decoration: none;
       }
       .reset-btn:active {
         transform: translateY(2px);
-        box-shadow: none;
+        box-shadow: 0 3px 0 #a84a08;
       }
 
       .toggle-pill {
@@ -194,7 +195,7 @@
         white-space: nowrap;
         font-weight: bold;
         cursor: pointer;
-        box-shadow: 0 3px 0 #c2522f;
+        box-shadow: 0 3px 0 #a84a08;
         font-family: inherit;
         flex-shrink: 0;
         transition:
@@ -243,7 +244,7 @@
         padding: clamp(14px, 3vh, 24px) clamp(28px, 8vw, 60px);
         cursor: pointer;
         box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
-        -webkit-text-stroke: 1px #4a0e14;
+        -webkit-text-stroke: 1px #0d0518;
         transition: transform 0.1s;
         flex-shrink: 0;
       }
@@ -284,7 +285,7 @@
         border-radius: clamp(14px, 3vw, 26px);
         border: 3px solid var(--sun);
         background: var(--white);
-        box-shadow: 0 5px 0 rgba(0, 0, 0, 0.12);
+        box-shadow: 0 5px 0 rgba(0, 0, 0, 0.4);
         cursor: pointer;
         display: flex;
         align-items: center;
@@ -303,25 +304,25 @@
       }
 
       .answer-btn.correct {
-        border-color: var(--sun);
-        background: linear-gradient(135deg, #fffbea, #fff1c4);
+        border-color: #ff7518;
+        background: linear-gradient(135deg, #fff4e0, #ffd9a0);
         animation: glow 1s ease-in-out infinite alternate;
       }
       @keyframes glow {
         from {
           box-shadow:
-            0 0 6px 0 rgba(255, 210, 63, 0.6),
-            0 5px 0 rgba(0, 0, 0, 0.12);
+            0 0 6px 0 rgba(255, 117, 24, 0.6),
+            0 5px 0 rgba(0, 0, 0, 0.3);
         }
         to {
           box-shadow:
-            0 0 16px 6px rgba(255, 210, 63, 0.85),
-            0 5px 0 rgba(0, 0, 0, 0.12);
+            0 0 18px 6px rgba(255, 117, 24, 0.9),
+            0 5px 0 rgba(0, 0, 0, 0.3);
         }
       }
       .answer-btn.wrong {
         animation: shake 0.4s;
-        border-color: var(--ocean-light);
+        border-color: #e0245e;
       }
       @keyframes shake {
         0%,
@@ -362,7 +363,7 @@
         display: none;
         position: fixed;
         inset: 0;
-        background: linear-gradient(180deg, #f4b23e 0%, #e47d31 60%);
+        background: linear-gradient(180deg, #4b2275 0%, #1a0b2e 100%);
         align-items: center;
         justify-content: center;
         flex-direction: column;
@@ -412,7 +413,7 @@
         display: none;
         position: fixed;
         inset: 0;
-        background: rgba(11, 61, 58, 0.72);
+        background: rgba(26, 11, 46, 0.8);
         align-items: center;
         justify-content: center;
         z-index: 50;
@@ -429,7 +430,7 @@
         max-width: 360px;
         width: 100%;
         box-shadow: 0 10px 0 rgba(0, 0, 0, 0.15);
-        border: 4px solid var(--sun);
+        border: 4px solid #ff7518;
       }
       .win-card h2 {
         font-family:
@@ -479,10 +480,10 @@
 
     <div class="overlay" id="overlay">
       <div class="win-card">
-        <div class="win-emojis">📕 Great! 📕</div>
+        <div class="win-emojis">🎃 Great! 🎃</div>
         <h2>You finished all the questions!</h2>
         <p id="winStats">Adventure Island</p>
-        <button class="reset-btn" id="playAgainBtn">Play Again 🌴</button>
+        <button class="reset-btn" id="playAgainBtn">Play Again 🎃</button>
       </div>
     </div>
 
@@ -638,7 +639,7 @@
       }
 
       function spawnSparkles(el) {
-        const emojis = ["✨", "🌟", "🐚", "⭐"];
+        const emojis = ["🎃", "🦇", "👻", "⭐"];
         for (let i = 0; i < 6; i++) {
           const s = document.createElement("div");
           s.className = "sparkle";
