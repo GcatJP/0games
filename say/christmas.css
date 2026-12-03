@@ -1,0 +1,155 @@
+/* ============================================================
+   christmas.css - Christmas theme for the "Say the Word" games
+   Load it AFTER sayword.css:
+     <link rel="stylesheet" href="sayword.css" />
+     <link rel="stylesheet" href="christmas.css" />
+   It only changes colours and decorations - the game still runs on sayword.js
+   ============================================================ */
+:root {
+  --panel: #fffdf8;
+  --heading: #c62839;
+  --correct: #2e8b4a;
+  --wrong: #e6483a;
+  --yellow: #ffd600;
+  --pine: #0b3d22;
+  --pine-md: #16703f;
+  --pine-lt: #1f8f50;
+  --berry: #c62839;
+  --berry-dk: #8b1a2b;
+}
+
+/* ---------- pine green background ---------- */
+html {
+  background-color: #0b3d22;
+}
+body::before {
+  background: radial-gradient(ellipse at center top, #1f8f50, #0b3d22 75%);
+}
+
+h1.page-title {
+  color: #ffd23f;
+  -webkit-text-stroke: 1px var(--berry-dk);
+  text-shadow: 0 3px 0 #8b1a2b, 0 0 18px rgba(255, 210, 63, 0.5);
+}
+
+.back-btn {
+  background: var(--berry);
+  box-shadow: 0 3px 0 var(--berry-dk);
+}
+
+/* ---------- main panel ---------- */
+#app {
+  border-color: var(--berry);
+  box-shadow: 0 8px 0 var(--berry-dk), 0 14px 28px rgba(0, 0, 0, 0.4), 0 0 30px rgba(255, 210, 63, 0.2);
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  background: var(--berry);
+  border-color: var(--berry-dk);
+  box-shadow: 0 4px 0 var(--berry-dk);
+}
+.btn:active {
+  box-shadow: 0 1px 0 var(--berry-dk);
+}
+.btn.green {
+  background: var(--correct);
+  border-color: #1d5e32;
+  box-shadow: 0 4px 0 #1d5e32;
+}
+.speak-btn {
+  background: var(--berry);
+}
+
+/* ---------- instructions screen ---------- */
+.intro {
+  background: linear-gradient(180deg, #0b3d22 0%, #16703f 55%, #1f8f50 100%);
+}
+.intro-title {
+  color: #ffd23f;
+  text-shadow: 0 3px 0 #8b1a2b, 0 0 16px rgba(255, 210, 63, 0.6);
+}
+.how-num {
+  background: var(--berry);
+}
+.manner {
+  color: #e2f6e8;
+}
+.teacher-note {
+  color: #c4e6cf;
+  border-top-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- game screen ---------- */
+.progress-text {
+  background: var(--berry-dk);
+}
+.progress-bar {
+  border-color: var(--pine);
+}
+.progress-bar div {
+  background: linear-gradient(90deg, #ffd23f, #c62839);
+}
+.score {
+  color: var(--berry);
+}
+.stage {
+  background: linear-gradient(180deg, #cfe9ff 0%, #eaf5ff 70%, #ffffff 100%);
+  border-color: var(--pine);
+}
+.pic-box {
+  border-color: var(--pine);
+}
+.mic-btn {
+  background: var(--berry);
+  border-color: var(--pine);
+  box-shadow: 0 6px 0 var(--pine);
+}
+.mic-btn:active {
+  box-shadow: 0 3px 0 var(--pine);
+}
+.mic-btn.listening {
+  background: var(--berry-dk);
+}
+
+/* ---------- results ---------- */
+.result-title {
+  color: #ffd23f;
+  -webkit-text-stroke: 2px var(--berry);
+  text-shadow: 0 4px 0 #8b1a2b, 0 0 18px rgba(255, 210, 63, 0.5);
+}
+
+/* ---------- decorations: golden star, snowy clouds (wide screens only) ---------- */
+.sun {
+  background: radial-gradient(circle at 35% 35%, #fffbe0, #ffd23f 70%);
+  box-shadow: 0 0 30px 12px rgba(255, 223, 96, 0.55);
+}
+
+/* ---------- falling snow (all screens, sits behind the game) ---------- */
+.snowfall {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.snowfall span {
+  position: absolute;
+  top: -8vh;
+  left: var(--x);
+  color: #fff;
+  opacity: 0.85;
+  font-size: var(--s);
+  animation: snowFall var(--d) linear var(--delay) infinite;
+}
+@keyframes snowFall {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(24px, 55vh) rotate(180deg); }
+  100% { transform: translate(-12px, 112vh) rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snowfall span {
+    animation: none;
+    top: calc(var(--x) * 0.9);
+  }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#0b3d22" />
+    <title>Say the Word - Unit 19 (Christmas)</title>
+    <link rel="stylesheet" href="sayword.css" />
+    <link rel="stylesheet" href="christmas.css" />
+  </head>
+  <body>
+    <div class="snowfall" aria-hidden="true">
+      <span style="--x: 3.7%; --s: 1.6rem; --d: 11.6s; --delay: -7.2s">❄</span>
+      <span style="--x: 9.6%; --s: 1.8rem; --d: 10s; --delay: -2.1s">❄</span>
+      <span style="--x: 16%; --s: 1.1rem; --d: 10.3s; --delay: -3.8s">❄</span>
+      <span style="--x: 22.4%; --s: 1.2rem; --d: 10.2s; --delay: -8s">❄</span>
+      <span style="--x: 29.8%; --s: 1rem; --d: 9.4s; --delay: -7.6s">❄</span>
+      <span style="--x: 37.6%; --s: 1.6rem; --d: 13.6s; --delay: -5.8s">❄</span>
+      <span style="--x: 43.4%; --s: 1.6rem; --d: 13.3s; --delay: -5.5s">❄</span>
+      <span style="--x: 52.6%; --s: 1.2rem; --d: 14.4s; --delay: -11.7s"
+        >❄</span
+      >
+      <span style="--x: 60.2%; --s: 1.8rem; --d: 9.6s; --delay: -7.6s">❄</span>
+      <span style="--x: 66.9%; --s: 1.6rem; --d: 10.7s; --delay: -1.9s">❄</span>
+      <span style="--x: 73.5%; --s: 1rem; --d: 12.9s; --delay: -0.1s">❄</span>
+      <span style="--x: 79.8%; --s: 1.3rem; --d: 8.8s; --delay: -6.7s">❄</span>
+      <span style="--x: 87%; --s: 1.2rem; --d: 14.3s; --delay: -12.1s">❄</span>
+      <span style="--x: 95.6%; --s: 1.1rem; --d: 8.2s; --delay: -5.3s">❄</span>
+    </div>
+    <div class="sun"></div>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <a class="back-btn" href="index.html">← Back</a>
+    <h1 class="page-title">Christmas Words 🎄</h1>
+
+    <div id="app"></div>
+
+    <script src="sayword.js"></script>
+    <script>
+      /* Unit 19 - Christmas. 6 words, each asked 2 times = 12 questions.
+         "heard" = extra spellings the microphone may write down for a child's voice. */
+      SayWord.start({
+        title: "Christmas Words",
+        imgPath: "../images/",
+        heroA: "christmassami",
+        heroB: "christmaskevin",
+        prompt: "What is it?",
+        repeats: 2,
+        praise: [
+          "Merry!",
+          "Ho ho ho!",
+          "Great!",
+          "Awesome!",
+          "Wow!",
+          "Perfect!",
+        ],
+        sad: ["Oh no!", "Uh-oh!", "Try again next time!"],
+        confetti: ["🎄", "❄️", "⭐", "🎁", "🔔", "🍬"],
+        items: [
+          { word: "Santa", key: "santa", heard: ["santa claus", "centa"] },
+          {
+            word: "reindeer",
+            key: "reindeer",
+            heard: ["rain deer", "rein deer", "reindeers"],
+          },
+          { word: "star", key: "star", heard: ["stars"] },
+          { word: "tree", key: "tree19", heard: ["three"] },
+          { word: "present", key: "present", heard: ["presents"] },
+          { word: "snowman", key: "snowman", heard: ["snow man", "snowmen"] },
+        ],
+      });
+    </script>
+  </body>
+</html>

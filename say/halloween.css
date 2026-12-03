@@ -1,0 +1,149 @@
+/* ============================================================
+   halloween.css - Halloween theme for the "Say the Word" games
+   Load it AFTER sayword.css:
+     <link rel="stylesheet" href="sayword.css" />
+     <link rel="stylesheet" href="halloween.css" />
+   It only changes colours and decorations - the game still runs on sayword.js
+   ============================================================ */
+:root {
+  --panel: #fff8ee;
+  --heading: #ff7518;
+  --correct: #38a446;
+  --wrong: #e6483a;
+  --yellow: #ffd600;
+  --night: #1d0636;
+  --purple: #3b1466;
+  --purple-lt: #6a2c9e;
+}
+
+/* ---------- purple night background ---------- */
+html {
+  background-color: #2a0a4a;
+}
+body::before {
+  background: radial-gradient(ellipse at center top, #6a2c9e, #2a0a4a 75%);
+}
+
+h1.page-title {
+  color: #ff9d2e;
+  -webkit-text-stroke: 1px var(--night);
+  text-shadow: 0 3px 0 #8a3a00, 0 0 18px rgba(255, 117, 24, 0.55);
+}
+
+.back-btn {
+  background: #ff7518;
+  box-shadow: 0 3px 0 #8a3a00;
+}
+
+/* ---------- main panel ---------- */
+#app {
+  border-color: var(--purple);
+  box-shadow: 0 8px 0 var(--night), 0 14px 28px rgba(0, 0, 0, 0.45), 0 0 30px rgba(255, 117, 24, 0.25);
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  background: #ff7518;
+  border-color: #8a3a00;
+  box-shadow: 0 4px 0 #8a3a00;
+}
+.btn:active {
+  box-shadow: 0 1px 0 #8a3a00;
+}
+.btn.green {
+  background: var(--correct);
+  border-color: #256b32;
+  box-shadow: 0 4px 0 #256b32;
+}
+.speak-btn {
+  background: #ff7518;
+}
+
+/* ---------- instructions screen ---------- */
+.intro {
+  background: linear-gradient(180deg, #1d0636 0%, #3b1466 55%, #6a2c9e 100%);
+}
+.intro-title {
+  color: #ff9d2e;
+  text-shadow: 0 3px 0 #8a3a00, 0 0 16px rgba(255, 157, 46, 0.6);
+}
+.how-num {
+  background: #ff7518;
+}
+.manner {
+  color: #e6d3ff;
+}
+.teacher-note {
+  color: #cdb4ee;
+  border-top-color: rgba(255, 255, 255, 0.25);
+}
+
+/* ---------- game screen ---------- */
+.progress-text {
+  background: var(--purple);
+}
+.progress-bar {
+  border-color: var(--night);
+  background: #e9ddf7;
+}
+.progress-bar div {
+  background: linear-gradient(90deg, #ff9d2e, #ff7518);
+}
+.score {
+  color: #ff7518;
+}
+.stage {
+  background: radial-gradient(ellipse at center bottom, #7a3cb0, #4b2380);
+  border-color: var(--night);
+}
+.pic-box {
+  border-color: var(--night);
+}
+.mic-btn {
+  background: #ff7518;
+  border-color: var(--night);
+  box-shadow: 0 6px 0 var(--night);
+}
+.mic-btn:active {
+  box-shadow: 0 3px 0 var(--night);
+}
+.mic-btn.listening {
+  background: #8a3a00;
+}
+.question-jp {
+  color: #3b1466;
+}
+
+/* ---------- results ---------- */
+.result-title {
+  color: #ffb347;
+  -webkit-text-stroke: 2px var(--purple-lt);
+  text-shadow: 0 4px 0 #8a3a00, 0 0 18px rgba(255, 117, 24, 0.5);
+}
+
+/* ---------- decorations: moon, dark clouds, bats (wide screens only) ---------- */
+.sun {
+  background: radial-gradient(circle at 35% 35%, #fffde8, #f4e9a8 70%);
+  box-shadow: 0 0 28px 10px rgba(255, 248, 190, 0.45);
+}
+.cloud {
+  background: rgba(70, 30, 110, 0.7);
+}
+.bat {
+  position: absolute;
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  pointer-events: none;
+  animation: batFloat 3.4s ease-in-out infinite;
+}
+.bat1 { top: 22%; left: 8%; }
+.bat2 { top: 40%; right: 7%; animation-delay: 0.9s; }
+.bat3 { top: 62%; left: 5%; animation-delay: 1.8s; font-size: clamp(1.2rem, 2.2vw, 2rem); }
+@keyframes batFloat {
+  0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+  50% { transform: translate(14px, -16px) rotate(6deg); }
+}
+@media (max-width: 926px) {
+  .bat {
+    display: none;
+  }
+}

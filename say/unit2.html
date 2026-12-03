@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#c03a0a" />
+    <title>Say the Word - Unit 2</title>
+    <link rel="stylesheet" href="sayword.css" />
+  </head>
+  <body>
+    <div class="sun"></div>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <a class="back-btn" href="index.html">← Back</a>
+    <h1 class="page-title">Say the Word</h1>
+
+    <div id="app"></div>
+
+    <script src="sayword.js"></script>
+    <script>
+      /* Unit 2 - 6 words, each asked 2 times = 12 questions.
+         "heard" = extra spellings the microphone may write down for a child's voice. */
+      SayWord.start({
+        title: "Say the Word",
+        imgPath: "../images/",
+        prompt: "What is it?",
+        repeats: 2,
+        items: [
+          { word: "chair", key: "chair", heard: ["share", "cheer"] },
+          { word: "pencil", key: "pencil", heard: ["pencils"] },
+          { word: "bag", key: "bag", heard: ["back", "beg"] },
+          { word: "table", key: "table" },
+          { word: "eraser", key: "eraser", heard: ["erasor", "a racer"] },
+          { word: "book", key: "book", heard: ["boo"] },
+        ],
+      });
+    </script>
+  </body>
+</html>

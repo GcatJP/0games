@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#c03a0a" />
+    <title>Say the Word - Unit 10 (Review)</title>
+    <link rel="stylesheet" href="sayword.css" />
+  </head>
+  <body>
+    <div class="sun"></div>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <a class="back-btn" href="index.html">← Back</a>
+    <h1 class="page-title">Say the Word</h1>
+
+    <div id="app"></div>
+
+    <script src="sayword.js"></script>
+    <script>
+      /* Unit 10 Review (units 1-9, 2 words each) - 18 words, each asked 1 time = 18 questions.
+         "heard" = extra spellings the microphone may write down for a child's voice. */
+      SayWord.start({
+        title: "Say the Word",
+        imgPath: "../images/",
+        prompt: "What is it?",
+        repeats: 1,
+        items: [
+          {
+            word: "red",
+            key: "red",
+            hex: "#e53935",
+            prompt: "What color?",
+            heard: ["read", "rad"],
+          },
+          {
+            word: "blue",
+            key: "blue",
+            hex: "#1e88e5",
+            prompt: "What color?",
+            heard: ["blew", "blu"],
+          },
+          {
+            word: "pencil",
+            key: "pencil",
+            prompt: "What is it?",
+            heard: ["pencils"],
+          },
+          { word: "book", key: "book", prompt: "What is it?", heard: ["boo"] },
+          { word: "banana", key: "banana", prompt: "What fruit?" },
+          {
+            word: "apple",
+            key: "apple",
+            prompt: "What fruit?",
+            heard: ["a pull"],
+          },
+          {
+            word: "carrot",
+            key: "carrot",
+            prompt: "What vegetable?",
+            heard: ["carat", "karat"],
+          },
+          {
+            word: "tomato",
+            key: "tomato",
+            prompt: "What vegetable?",
+            heard: ["tomahto"],
+          },
+          { word: "elephant", key: "elephant", prompt: "What animal?" },
+          {
+            word: "rabbit",
+            key: "rabbit",
+            prompt: "What animal?",
+            heard: ["rabbits"],
+          },
+          { word: "happy", key: "happy", prompt: "How are you?" },
+          {
+            word: "sleepy",
+            key: "sleepy",
+            prompt: "How are you?",
+            heard: ["sleepie"],
+          },
+          {
+            word: "rainy",
+            key: "rainy",
+            prompt: "How's the weather?",
+            heard: ["rainey"],
+          },
+          {
+            word: "sunny",
+            key: "sunny",
+            prompt: "How's the weather?",
+            heard: ["sonny", "sunni"],
+          },
+          { word: "butterfly", key: "butterfly", prompt: "What is it?" },
+          {
+            word: "flower",
+            key: "flower",
+            prompt: "What is it?",
+            heard: ["flour"],
+          },
+          {
+            word: "airplane",
+            key: "airplane",
+            prompt: "What is it?",
+            heard: ["aeroplane", "air plane"],
+          },
+          { word: "train", key: "train", prompt: "What is it?" },
+        ],
+      });
+    </script>
+  </body>
+</html>

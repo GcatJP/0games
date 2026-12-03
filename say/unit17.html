@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#c03a0a" />
+    <title>Type It! - Unit 17</title>
+    <style>
+      :root {
+        --font-chalk:
+          "Chalkboard SE", "Comic Sans MS", "Segoe Print", sans-serif;
+        --font-jp:
+          "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        --panel: #fffdf8;
+        --red: #d6303f;
+        --red-dark: #8b1a2b;
+        --maroon: #5a0f1a;
+        --heading: #ff8c1a;
+        --yellow: #ffd23f;
+        --correct: #38a446;
+        --wrong: #e6483a;
+        --ink: #333;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100dvh;
+        overflow: hidden;
+        background-color: #c03a0a;
+      }
+      body {
+        background: radial-gradient(ellipse at center top, #e85a1a, #c03a0a);
+        font-family: var(--font-jp);
+        color: var(--panel);
+      }
+
+      /* ---------- decorative sun & clouds (wide screens only) ---------- */
+      .sun {
+        position: absolute;
+        top: max(10px, env(safe-area-inset-top, 10px));
+        right: clamp(10px, 4vw, 40px);
+        width: clamp(40px, 8vw, 72px);
+        height: clamp(40px, 8vw, 72px);
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #ffefae, #ffd23f 70%);
+        box-shadow: 0 0 24px 8px rgba(255, 210, 63, 0.5);
+        pointer-events: none;
+      }
+      .cloud {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.82);
+        border-radius: 50px;
+        pointer-events: none;
+      }
+      .cloud::before,
+      .cloud::after {
+        content: "";
+        position: absolute;
+        background: inherit;
+        border-radius: 50%;
+      }
+      .cloud1 {
+        top: 5%;
+        left: 5%;
+        width: 80px;
+        height: 26px;
+      }
+      .cloud1::before {
+        width: 40px;
+        height: 40px;
+        top: -18px;
+        left: 8px;
+      }
+      .cloud1::after {
+        width: 30px;
+        height: 30px;
+        top: -12px;
+        left: 42px;
+      }
+      .cloud2 {
+        top: 12%;
+        left: 55%;
+        width: 60px;
+        height: 20px;
+        opacity: 0.75;
+      }
+      .cloud2::before {
+        width: 30px;
+        height: 30px;
+        top: -14px;
+        left: 6px;
+      }
+      .cloud2::after {
+        width: 22px;
+        height: 22px;
+        top: -8px;
+        left: 32px;
+      }
+      @media (max-width: 926px) {
+        .sun,
+        .cloud {
+          display: none;
+        }
+      }
+
+      /* ---------- layout ---------- */
+      .wrap {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+        padding: max(6px, env(safe-area-inset-top, 6px))
+          max(10px, env(safe-area-inset-right, 10px))
+          max(8px, env(safe-area-inset-bottom, 8px))
+          max(10px, env(safe-area-inset-left, 10px));
+        gap: 10px;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        padding: 4px 0 6px;
+        gap: clamp(6px, 2vw, 14px);
+      }
+      h1 {
+        font-family: var(--font-chalk);
+        font-size: clamp(18px, 5.5vw, 46px);
+        color: var(--yellow);
+        -webkit-text-stroke: 1px #4a0e14;
+        white-space: nowrap;
+      }
+      .reset-btn {
+        background: var(--red);
+        color: var(--panel);
+        border: 2px solid var(--red-dark);
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: clamp(10px, 2vw, 14px);
+        white-space: nowrap;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 3px 0 var(--red-dark);
+        font-family: var(--font-chalk);
+        flex-shrink: 0;
+        text-decoration: none;
+      }
+      .reset-btn:active {
+        transform: translateY(2px);
+        box-shadow: none;
+      }
+
+      /* ---------- play area ---------- */
+      .stage {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 0;
+        gap: clamp(8px, 2vh, 18px);
+      }
+      .progress {
+        font-family: var(--font-chalk);
+        font-weight: bold;
+        background: var(--red-dark);
+        color: #fff;
+        border-radius: 999px;
+        padding: 4px 16px;
+        font-size: clamp(13px, 3vw, 18px);
+      }
+      .task {
+        text-align: center;
+        font-family: var(--font-chalk);
+        font-weight: bold;
+        color: var(--yellow);
+        -webkit-text-stroke: 0.5px #4a0e14;
+        font-size: clamp(15px, 3.8vw, 22px);
+        line-height: 1.3;
+      }
+      .task small {
+        display: block;
+        font-family: var(--font-jp);
+        font-size: 0.7em;
+        font-weight: 400;
+        color: #fff;
+        -webkit-text-stroke: 0;
+        opacity: 0.9;
+      }
+
+      .picture-card {
+        width: clamp(180px, 50vw, 340px);
+        height: clamp(180px, 50vw, 340px);
+        background: var(--panel);
+        border-radius: clamp(14px, 3vw, 24px);
+        border: 4px solid var(--red-dark);
+        box-shadow:
+          0 6px 0 var(--maroon),
+          0 10px 20px rgba(0, 0, 0, 0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6%;
+        position: relative;
+        transition: transform 0.25s ease;
+      }
+      .picture-card img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+      .picture-card .emoji-pic {
+        font-size: clamp(5rem, 22vw, 9rem);
+        line-height: 1;
+      }
+      .picture-card.correct {
+        border-color: var(--correct);
+        animation: glow 1s ease-in-out infinite alternate;
+      }
+      .picture-card.wrong {
+        animation: shake 0.4s;
+        border-color: var(--wrong);
+      }
+      @keyframes glow {
+        from {
+          box-shadow:
+            0 0 6px 0 rgba(56, 164, 70, 0.6),
+            0 6px 0 var(--maroon);
+        }
+        to {
+          box-shadow:
+            0 0 18px 7px rgba(56, 164, 70, 0.85),
+            0 6px 0 var(--maroon);
+        }
+      }
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-8px);
+        }
+        75% {
+          transform: translateX(8px);
+        }
+      }
+
+      .card-speak {
+        position: absolute;
+        right: -10px;
+        bottom: -10px;
+      }
+
+      /* the two heroes stand beside the picture */
+      .side-img {
+        position: absolute;
+        top: 50%;
+        width: clamp(50px, 12vw, 120px);
+        pointer-events: none;
+        z-index: 0;
+        animation: sideBounce 0.9s ease-in-out infinite;
+      }
+      .side-img.left {
+        left: clamp(4px, 3vw, 40px);
+      }
+      .side-img.right {
+        right: clamp(4px, 3vw, 40px);
+        animation-delay: 0.3s;
+      }
+      @keyframes sideBounce {
+        0%,
+        100% {
+          transform: translateY(-50%);
+        }
+        50% {
+          transform: translateY(calc(-50% - 9px));
+        }
+      }
+
+      /* ---------- answer box ---------- */
+      .answer-row {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: min(96vw, 520px);
+      }
+      .answer-stack {
+        position: relative;
+        width: 100%;
+      }
+      .answer-input,
+      .answer-display {
+        width: 100%;
+        font-family: var(--font-chalk);
+        font-size: clamp(22px, 6vw, 32px);
+        font-weight: bold;
+        text-align: center;
+        color: var(--ink);
+        background: var(--panel);
+        border: 4px solid var(--red-dark);
+        border-radius: 16px;
+        padding: 12px 18px;
+        outline: none;
+      }
+      .answer-input:focus {
+        border-color: var(--heading);
+      }
+      .answer-input.is-hidden {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .answer-input.wrong-flash {
+        border-color: var(--wrong);
+        animation: shake 0.4s;
+      }
+      .answer-input.correct-flash {
+        border-color: var(--correct);
+      }
+      .answer-display {
+        display: none;
+        border-color: var(--wrong);
+        cursor: text;
+      }
+      .answer-display.show {
+        display: block;
+      }
+      .answer-display .bad-word {
+        color: var(--wrong);
+        text-decoration: underline;
+        text-decoration-thickness: 3px;
+        text-underline-offset: 4px;
+      }
+      .submit-row {
+        display: flex;
+        justify-content: center;
+      }
+      .submit-btn {
+        background: var(--correct);
+        color: #fff;
+        border: 3px solid #256b32;
+        border-radius: 14px;
+        padding: 10px 26px;
+        font-family: var(--font-chalk);
+        font-weight: bold;
+        font-size: clamp(16px, 4vw, 20px);
+        cursor: pointer;
+        box-shadow: 0 4px 0 #256b32;
+        white-space: nowrap;
+      }
+      .submit-btn:active {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 #256b32;
+      }
+
+      .feedback {
+        min-height: 26px;
+        font-family: var(--font-chalk);
+        font-weight: bold;
+        text-align: center;
+        font-size: clamp(16px, 4vw, 22px);
+        color: #fff;
+      }
+      .feedback.correct {
+        color: #fff;
+        -webkit-text-stroke: 0.6px #1d7a2c;
+      }
+      .feedback.wrong {
+        color: #fff;
+        -webkit-text-stroke: 0.6px #8b1a2b;
+      }
+
+      /* ---------- speaker buttons ---------- */
+      .speak-btn {
+        background: var(--heading);
+        color: #fff;
+        border: 3px solid #fff;
+        border-radius: 50%;
+        width: clamp(38px, 9vw, 48px);
+        height: clamp(38px, 9vw, 48px);
+        flex-shrink: 0;
+        font-size: clamp(17px, 4.2vw, 22px);
+        cursor: pointer;
+        box-shadow: 0 3px 0 #b85c00;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        padding: 0;
+      }
+      .speak-btn:active {
+        transform: translateY(2px);
+        box-shadow: none;
+      }
+      .speak-btn.speaking {
+        animation: pulse 0.6s ease-in-out infinite alternate;
+      }
+      @keyframes pulse {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.14);
+        }
+      }
+
+      /* ---------- overlays (example + win) ---------- */
+      .overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(90, 15, 26, 0.78);
+        align-items: center;
+        justify-content: center;
+        z-index: 50;
+        padding: 20px;
+      }
+      .overlay.show {
+        display: flex;
+      }
+      .win-card {
+        background: var(--panel);
+        border-radius: 24px;
+        padding: clamp(20px, 5vw, 32px);
+        text-align: center;
+        max-width: 380px;
+        width: 100%;
+        box-shadow: 0 10px 0 rgba(0, 0, 0, 0.2);
+        border: 4px solid var(--red-dark);
+        color: var(--ink);
+      }
+      .win-card h2 {
+        font-family: var(--font-chalk);
+        color: var(--heading);
+        font-size: clamp(24px, 6vw, 32px);
+        margin-bottom: 6px;
+      }
+      .win-card p {
+        font-weight: bold;
+        line-height: 1.6;
+        margin-bottom: 14px;
+      }
+      .stars {
+        font-size: 2.4rem;
+        letter-spacing: 6px;
+        margin: 4px 0;
+      }
+      .stars span {
+        display: inline-block;
+        animation: starPop 0.6s ease backwards;
+      }
+      .stars span:nth-child(2) {
+        animation-delay: 0.3s;
+      }
+      .stars span:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+      @keyframes starPop {
+        0% {
+          transform: scale(0) rotate(-90deg);
+        }
+        70% {
+          transform: scale(1.6) rotate(10deg);
+        }
+        100% {
+          transform: scale(1) rotate(0);
+        }
+      }
+      .win-heroes {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        margin: 6px 0 10px;
+      }
+      .win-heroes img {
+        height: clamp(64px, 18vw, 90px);
+        animation: cheer 0.9s ease infinite;
+      }
+      .win-heroes img:nth-child(2) {
+        animation-delay: 0.25s;
+      }
+      @keyframes cheer {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-18px) rotate(-6deg);
+        }
+      }
+
+      .intro-card .example-label {
+        font-family: var(--font-chalk);
+        font-size: clamp(12px, 3vw, 15px);
+        font-weight: bold;
+        color: var(--red);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 6px;
+      }
+      .intro-pic {
+        width: clamp(110px, 32vw, 170px);
+        height: clamp(110px, 32vw, 170px);
+        margin: 0 auto 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 5rem;
+      }
+      .intro-pic img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+      .example-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-family: var(--font-chalk);
+        font-weight: bold;
+        font-size: clamp(20px, 5vw, 26px);
+        color: #1e6fbf;
+      }
+      .example-arrow {
+        font-size: 1.6rem;
+        color: var(--red);
+        margin: 2px 0;
+      }
+      .example-answer {
+        display: inline-block;
+        min-width: 64px;
+        font-family: var(--font-chalk);
+        font-weight: bold;
+        font-size: clamp(34px, 9vw, 46px);
+        color: var(--heading);
+        border: 4px solid var(--red-dark);
+        border-radius: 14px;
+        padding: 0 16px;
+        margin-bottom: 10px;
+      }
+      .ok-btn {
+        background: var(--red);
+        color: #fff;
+        border: 3px solid var(--red-dark);
+        border-radius: 14px;
+        padding: 10px 34px;
+        font-family: var(--font-chalk);
+        font-weight: bold;
+        font-size: clamp(18px, 4.5vw, 22px);
+        cursor: pointer;
+        box-shadow: 0 4px 0 var(--red-dark);
+      }
+      .ok-btn:active {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 var(--red-dark);
+      }
+
+      .confetti {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 60;
+        overflow: hidden;
+      }
+      .confetti span {
+        position: absolute;
+        top: -40px;
+        animation: confettiFall linear forwards;
+      }
+      @keyframes confettiFall {
+        to {
+          transform: translateY(110vh) rotate(540deg);
+        }
+      }
+
+      .rotate-msg {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: var(--maroon);
+        color: #fff;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        z-index: 100;
+        font-weight: bold;
+        font-size: 18px;
+        padding: 20px;
+      }
+      @media (orientation: landscape) and (max-height: 480px) {
+        .rotate-msg {
+          display: flex;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="rotate-msg">
+      <p>
+        🔄 Please rotate your device to portrait mode!<br />たてむきに してね！
+      </p>
+    </div>
+    <div class="sun"></div>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+
+    <div class="wrap">
+      <div class="header">
+        <a class="reset-btn" href="index.html">← Back</a>
+        <h1>Type It! Unit 17</h1>
+        <button class="reset-btn" id="resetBtn" type="button">
+          Play Again 🔄
+        </button>
+      </div>
+
+      <div class="stage">
+        <img
+          class="side-img left"
+          src="../images/sh1.png"
+          alt=""
+          onerror="this.style.visibility = 'hidden'"
+        />
+        <img
+          class="side-img right"
+          src="../images/kh1.png"
+          alt=""
+          onerror="this.style.visibility = 'hidden'"
+        />
+
+        <div class="progress" id="progress">1 / 6</div>
+        <div class="task" id="task"></div>
+
+        <div class="picture-card" id="pictureCard">
+          <div id="picHolder"></div>
+          <button
+            class="speak-btn card-speak"
+            id="cardSpeak"
+            type="button"
+            aria-label="Hear the word"
+          >
+            🔊
+          </button>
+        </div>
+
+        <div class="answer-row">
+          <div class="answer-stack">
+            <input
+              class="answer-input"
+              id="answerInput"
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+            />
+            <div class="answer-display" id="answerDisplay"></div>
+          </div>
+          <div class="submit-row">
+            <button class="submit-btn" id="submitBtn" type="button">
+              Check ✔
+            </button>
+          </div>
+        </div>
+        <div class="feedback" id="feedback"></div>
+      </div>
+    </div>
+
+    <!-- example popup (always the first question) -->
+    <div class="overlay show" id="introOverlay">
+      <div class="win-card intro-card">
+        <div class="example-label">Example</div>
+        <div class="intro-pic" id="introPic"></div>
+        <div class="example-row">
+          <span id="introWord"></span>
+          <button
+            class="speak-btn"
+            id="introSpeak"
+            type="button"
+            aria-label="Hear the word"
+          >
+            🔊
+          </button>
+        </div>
+        <div class="example-arrow">⬇</div>
+        <div class="example-answer" id="introAnswer"></div>
+        <p>
+          えを みて、さいしょの もじを うってね！<br />
+          Look at the picture. Type the first letter!
+        </p>
+        <button class="ok-btn" id="introOkBtn" type="button">OK</button>
+      </div>
+    </div>
+
+    <!-- finished popup -->
+    <div class="overlay" id="overlay">
+      <div class="win-card">
+        <h2>Good job!</h2>
+        <div class="stars" id="winStars"></div>
+        <div class="win-heroes">
+          <img
+            src="../images/sh1.png"
+            alt=""
+            onerror="this.style.visibility = 'hidden'"
+          />
+          <img
+            src="../images/kh1.png"
+            alt=""
+            onerror="this.style.visibility = 'hidden'"
+          />
+        </div>
+        <p id="winStats"></p>
+        <button class="ok-btn" id="playAgainBtn" type="button">
+          もういちど<br /><small>Play again</small>
+        </button>
+      </div>
+    </div>
+
+    <script>
+      /* =====================================================================
+         UNIT 17 - phonics + reading
+         type "letter" = the child types the FIRST LETTER of the picture word
+         type "word"   = the child types the whole word (reading words)
+         `emoji` is only a backup if the picture file is missing.
+         Questions are asked in this order (no shuffle). Question 1 is also
+         the example in the popup.
+         ===================================================================== */
+      const QUESTIONS = [
+        {
+          type: "letter",
+          img: "../images/apple.png",
+          emoji: "🍎",
+          say: "apple",
+          answer: "a",
+        },
+        {
+          type: "letter",
+          img: "../images/hat.png",
+          emoji: "🎩",
+          say: "hat",
+          answer: "h",
+        },
+        {
+          type: "letter",
+          img: "../images/10.png",
+          emoji: "🔟",
+          say: "ten",
+          answer: "t",
+        },
+        {
+          type: "letter",
+          img: "../images/cat17.png",
+          emoji: "🐱",
+          say: "cat",
+          answer: "c",
+        },
+        {
+          type: "word",
+          img: "../images/cat17.png",
+          emoji: "🐱",
+          say: "cat",
+          answer: "cat",
+        },
+        {
+          type: "word",
+          img: "../images/hat.png",
+          emoji: "🎩",
+          say: "hat",
+          answer: "hat",
+        },
+      ];
+      const SHUFFLE_AFTER_FIRST = false; // true = shuffle questions 2-6 each game
+
+      const TASK_TEXT = {
+        letter: ["Type the FIRST LETTER", "さいしょの もじを うってね！"],
+        word: ["Type the WORD", "ことばを うってね！"],
+      };
+      const PLACEHOLDER = { letter: "a", word: "type here..." };
+
+      /* ---------------- sound effects ---------------- */
+      let audioCtx = null;
+      function getCtx() {
+        if (!audioCtx)
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        return audioCtx;
+      }
+      function tone(freq, start, dur, vol, type = "triangle") {
+        const ctx = getCtx();
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        osc.connect(g);
+        g.connect(ctx.destination);
+        g.gain.setValueAtTime(0, start);
+        g.gain.linearRampToValueAtTime(vol, start + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, start + dur);
+        osc.start(start);
+        osc.stop(start + dur + 0.02);
+      }
+      function playRight() {
+        const t = getCtx().currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) =>
+          tone(f, t + i * 0.09, 0.22, 0.2),
+        );
+      }
+      function playWrong() {
+        const t = getCtx().currentTime;
+        tone(220, t, 0.2, 0.15, "sawtooth");
+        tone(165, t + 0.15, 0.3, 0.15, "sawtooth");
+      }
+      function playFanfare() {
+        const t = getCtx().currentTime;
+        const notes = [
+          523.25, 523.25, 659.25, 783.99, 1046.5, 1318.51, 1046.5, 1318.51,
+          1567.98,
+        ];
+        const times = [0, 0.15, 0.3, 0.45, 0.6, 0.8, 1.0, 1.15, 1.35];
+        notes.forEach((f, i) => tone(f, t + times[i], 0.35, 0.22));
+      }
+
+      /* ---------------- text to speech ---------------- */
+      let pickedVoice = null;
+      function choosePreferredVoice() {
+        const voices = window.speechSynthesis
+          ? window.speechSynthesis.getVoices()
+          : [];
+        if (!voices.length) return null;
+        return (
+          voices.find((v) => /en-US/i.test(v.lang) && /female/i.test(v.name)) ||
+          voices.find((v) => /en-US/i.test(v.lang)) ||
+          voices.find((v) => /^en/i.test(v.lang)) ||
+          voices[0]
+        );
+      }
+      if ("speechSynthesis" in window) {
+        pickedVoice = choosePreferredVoice();
+        window.speechSynthesis.onvoiceschanged = () => {
+          pickedVoice = choosePreferredVoice();
+        };
+      }
+      function speak(text, btn) {
+        if (!("speechSynthesis" in window) || !text) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-US";
+        u.rate = 0.85;
+        if (pickedVoice) u.voice = pickedVoice;
+        if (btn) {
+          btn.classList.add("speaking");
+          u.onend = u.onerror = () => btn.classList.remove("speaking");
+        }
+        window.speechSynthesis.speak(u);
+      }
+
+      /* ---------------- helpers ---------------- */
+      const $ = (id) => document.getElementById(id);
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+      /* picture with an emoji backup if the file is missing */
+      function setPicture(holder, q) {
+        holder.innerHTML = "";
+        const img = document.createElement("img");
+        img.alt = "";
+        img.onerror = () => {
+          const span = document.createElement("span");
+          span.className = "emoji-pic";
+          span.textContent = q.emoji || "❓";
+          img.replaceWith(span);
+        };
+        img.src = q.img;
+        holder.appendChild(img);
+      }
+      function launchConfetti(n) {
+        document.querySelector(".confetti")?.remove();
+        const box = document.createElement("div");
+        box.className = "confetti";
+        const bits = ["🎉", "⭐", "🌟", "✨", "🎊", "🍎"];
+        for (let i = 0; i < n; i++) {
+          const s = document.createElement("span");
+          s.textContent = bits[Math.floor(Math.random() * bits.length)];
+          s.style.left = Math.random() * 100 + "%";
+          s.style.animationDuration = 2.2 + Math.random() * 2.2 + "s";
+          s.style.animationDelay = Math.random() * 0.8 + "s";
+          s.style.fontSize = 1.2 + Math.random() * 1.2 + "rem";
+          box.appendChild(s);
+        }
+        document.body.appendChild(box);
+        setTimeout(() => box.remove(), 6000);
+      }
+
+      /* ---------------- example popup = question 1 ---------------- */
+      const EX = QUESTIONS[0];
+      setPicture($("introPic"), EX);
+      $("introWord").textContent = EX.say;
+      $("introAnswer").textContent = EX.answer;
+      $("introSpeak").onclick = () => speak(EX.say, $("introSpeak"));
+      window.addEventListener("load", () =>
+        setTimeout(() => speak(EX.say, $("introSpeak")), 400),
+      );
+
+      /* ---------------- game state ---------------- */
+      let gameQuestions = [];
+      let currentIndex = 0;
+      let tries = 0;
+      let locked = false;
+      let started = false;
+
+      const pictureCard = $("pictureCard");
+      const answerInput = $("answerInput");
+      const answerDisplay = $("answerDisplay");
+      const feedback = $("feedback");
+
+      /* underline what was wrong, like the Units 2-8 game */
+      function renderMistakes(typed, correct) {
+        const t = typed.split(" ").filter((w) => w !== "");
+        const c = correct.split(" ").filter((w) => w !== "");
+        if (correct.length === 1 || t.length === 0) {
+          // single letter: show what was typed as a mistake
+          answerDisplay.innerHTML = `<span class="bad-word">${escapeHtml(typed || "_")}</span>`;
+          return;
+        }
+        // word: compare letter by letter so the child sees which letters to fix
+        let html = "";
+        const len = Math.max(typed.length, correct.length);
+        for (let i = 0; i < len; i++) {
+          const ch = typed[i];
+          if (ch === undefined) html += `<span class="bad-word">_</span>`;
+          else if (ch === correct[i]) html += `<span>${escapeHtml(ch)}</span>`;
+          else html += `<span class="bad-word">${escapeHtml(ch)}</span>`;
+        }
+        answerDisplay.innerHTML = html;
+      }
+
+      function loadQuestion() {
+        const q = gameQuestions[currentIndex];
+        setPicture($("picHolder"), q);
+        $("progress").textContent =
+          `${currentIndex + 1} / ${gameQuestions.length}`;
+        $("task").innerHTML =
+          `${TASK_TEXT[q.type][0]}<small>${TASK_TEXT[q.type][1]}</small>`;
+        answerInput.placeholder = PLACEHOLDER[q.type];
+        answerInput.maxLength = q.type === "letter" ? 1 : 12;
+        feedback.textContent = "";
+        feedback.className = "feedback";
+        pictureCard.classList.remove("correct", "wrong");
+        answerInput.value = "";
+        answerInput.classList.remove(
+          "wrong-flash",
+          "correct-flash",
+          "is-hidden",
+        );
+        answerDisplay.classList.remove("show");
+        locked = false;
+        answerInput.focus();
+        if (started) setTimeout(() => speak(q.say, $("cardSpeak")), 300);
+      }
+
+      function checkAnswer() {
+        if (locked) return;
+        getCtx();
+        const q = gameQuestions[currentIndex];
+        const typed = answerInput.value.trim().toLowerCase();
+        if (!typed) {
+          feedback.textContent = "もじを うってね！";
+          feedback.className = "feedback wrong";
+          return;
+        }
+        tries++;
+        if (typed === q.answer) {
+          locked = true;
+          pictureCard.classList.add("correct");
+          answerInput.classList.add("correct-flash");
+          feedback.textContent =
+            q.type === "letter"
+              ? `🎉 ${q.answer} - ${q.say}!`
+              : `🎉 That's right! ${q.say}!`;
+          feedback.className = "feedback correct";
+          playRight();
+          setTimeout(() => {
+            currentIndex++;
+            if (currentIndex >= gameQuestions.length) showWin();
+            else loadQuestion();
+          }, 1300);
+        } else {
+          pictureCard.classList.add("wrong");
+          feedback.textContent = "❌ Try again! もういちど！";
+          feedback.className = "feedback wrong";
+          playWrong();
+          renderMistakes(typed, q.answer);
+          answerInput.classList.add("is-hidden");
+          answerDisplay.classList.add("show");
+          setTimeout(() => pictureCard.classList.remove("wrong"), 400);
+        }
+      }
+
+      function resumeTyping() {
+        if (locked) return;
+        answerInput.classList.remove("is-hidden");
+        answerDisplay.classList.remove("show");
+        answerInput.value = "";
+        feedback.textContent = "";
+        feedback.className = "feedback";
+        answerInput.focus();
+      }
+
+      function showWin() {
+        const total = gameQuestions.length;
+        const starCount = tries <= total ? 3 : tries <= total + 3 ? 2 : 1;
+        $("winStars").innerHTML = [0, 1, 2]
+          .map((i) => `<span>${i < starCount ? "⭐" : "☆"}</span>`)
+          .join("");
+        $("winStats").innerHTML =
+          `You finished all ${total} questions in ${tries} tries!<br />` +
+          (starCount === 3
+            ? "すごい！ ぜんぶ いっかいで できたね！"
+            : "よく できました！");
+        $("overlay").classList.add("show");
+        playFanfare();
+        launchConfetti(36);
+        speak(starCount === 3 ? "Great job!" : "Good job!");
+      }
+
+      function newGame() {
+        gameQuestions = SHUFFLE_AFTER_FIRST
+          ? [QUESTIONS[0], ...shuffle(QUESTIONS.slice(1))]
+          : QUESTIONS.slice();
+        currentIndex = 0;
+        tries = 0;
+        $("overlay").classList.remove("show");
+        loadQuestion();
+      }
+
+      $("submitBtn").addEventListener("click", checkAnswer);
+      answerInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") checkAnswer();
+      });
+      answerDisplay.addEventListener("click", resumeTyping);
+      /* tapping or typing again after a mistake brings the typing box back */
+      document.addEventListener("keydown", (e) => {
+        if (answerDisplay.classList.contains("show") && e.key.length === 1)
+          resumeTyping();
+      });
+      $("cardSpeak").addEventListener("click", () =>
+        speak(gameQuestions[currentIndex].say, $("cardSpeak")),
+      );
+      $("resetBtn").addEventListener("click", newGame);
+      $("playAgainBtn").addEventListener("click", newGame);
+      $("introOkBtn").addEventListener("click", () => {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        $("introOverlay").classList.remove("show");
+        started = true;
+        getCtx();
+        newGame();
+      });
+
+      /* first screen behind the example popup */
+      gameQuestions = QUESTIONS.slice();
+      loadQuestion();
+    </script>
+  </body>
+</html>

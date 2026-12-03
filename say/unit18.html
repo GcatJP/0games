@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#2a0a4a" />
+    <title>Say the Word - Unit 18 (Halloween)</title>
+    <link rel="stylesheet" href="sayword.css" />
+    <link rel="stylesheet" href="halloween.css" />
+  </head>
+  <body>
+    <div class="sun"></div>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="bat bat1">🦇</div>
+    <div class="bat bat2">🦇</div>
+    <div class="bat bat3">🦇</div>
+    <a class="back-btn" href="index.html">← Back</a>
+    <h1 class="page-title">Halloween Words 🎃</h1>
+
+    <div id="app"></div>
+
+    <script src="sayword.js"></script>
+    <script>
+      /* Unit 18 - Halloween. 6 words, each asked 2 times = 12 questions.
+         "heard" = extra spellings the microphone may write down for a child's voice. */
+      SayWord.start({
+        title: "Halloween Words",
+        imgPath: "../images/",
+        heroA: "hsami",
+        heroB: "hkevin",
+        prompt: "What is it?",
+        repeats: 2,
+        praise: [
+          "Boo-tiful!",
+          "Spooktacular!",
+          "Great!",
+          "Awesome!",
+          "Wow!",
+          "Perfect!",
+        ],
+        sad: ["Oh no!", "Uh-oh!", "Boo! Try again next time!"],
+        confetti: ["🎃", "🦇", "👻", "🕷️", "🍬", "⭐"],
+        items: [
+          { word: "vampire", key: "vampire", heard: ["vampires", "vampyre"] },
+          { word: "witch", key: "witch", heard: ["which", "wish"] },
+          { word: "monster", key: "monster", heard: ["monsters"] },
+          { word: "ghost", key: "ghost", heard: ["ghosts", "goes"] },
+          { word: "spider", key: "spider", heard: ["spiders"] },
+          { word: "pumpkin", key: "pumpkin", heard: ["pumpkins", "pump kin"] },
+        ],
+      });
+    </script>
+  </body>
+</html>

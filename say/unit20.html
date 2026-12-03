@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#c03a0a" />
+    <title>Say the Word - Unit 20 (Review)</title>
+    <link rel="stylesheet" href="sayword.css" />
+  </head>
+  <body>
+    <div class="sun"></div>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <a class="back-btn" href="index.html">← Back</a>
+    <h1 class="page-title">Say the Word</h1>
+
+    <div id="app"></div>
+
+    <script src="sayword.js"></script>
+    <script>
+      /* Unit 20 Review (units 11-19 except 17, 2 words each) - 16 words, each asked 1 time = 16 questions.
+         "heard" = extra spellings the microphone may write down for a child's voice. */
+      SayWord.start({
+        title: "Say the Word",
+        imgPath: "../images/",
+        prompt: "What is it?",
+        repeats: 1,
+        items: [
+          { word: "head", key: "head", prompt: "What is it?" },
+          {
+            word: "nose",
+            key: "nose",
+            prompt: "What is it?",
+            heard: ["knows"],
+          },
+          {
+            word: "shoes",
+            key: "shoes",
+            prompt: "What is it?",
+            heard: ["shoe"],
+          },
+          { word: "hat", key: "hat", prompt: "What is it?" },
+          { word: "spoon", key: "spoon", prompt: "What is it?" },
+          {
+            word: "bowl",
+            key: "bowl",
+            prompt: "What is it?",
+            heard: ["ball", "bull"],
+          },
+          { word: "cake", key: "cake", prompt: "What is it?", heard: ["cook"] },
+          { word: "milk", key: "milk", prompt: "What is it?" },
+          {
+            word: "mom",
+            key: "mom",
+            prompt: "Who is it?",
+            heard: ["mum", "mama"],
+          },
+          {
+            word: "teacher",
+            key: "teacher",
+            prompt: "Who is it?",
+            heard: ["teachers"],
+          },
+          {
+            word: "run",
+            key: "run",
+            prompt: "What are they doing?",
+            heard: ["ran"],
+          },
+          { word: "jump", key: "jump", prompt: "What are they doing?" },
+          {
+            word: "ghost",
+            key: "ghost",
+            prompt: "What is it?",
+            heard: ["ghosts"],
+          },
+          {
+            word: "pumpkin",
+            key: "pumpkin",
+            prompt: "What is it?",
+            heard: ["pumpkins"],
+          },
+          {
+            word: "santa",
+            key: "santa",
+            prompt: "What is it?",
+            heard: ["santa claus"],
+          },
+          {
+            word: "snowman",
+            key: "snowman",
+            prompt: "What is it?",
+            heard: ["snow man"],
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>
