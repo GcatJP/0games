@@ -13,7 +13,7 @@
       content="black-translucent"
     />
     <meta name="theme-color" content="#c03a0a" />
-    <title>Unit 3</title>
+    <title>Unit 4</title>
     <link rel="stylesheet" href="kinder.css" />
   </head>
   <body>
@@ -21,37 +21,25 @@
     <div class="cloud cloud1"></div>
     <div class="cloud cloud2"></div>
     <a class="back-btn" href="index.html">← Back</a>
-    <h1 class="page-title">Unit 3</h1>
+    <h1 class="page-title">Unit 4</h1>
 
     <div id="app"></div>
 
     <script src="kinder.js"></script>
     <script>
-      /* Everything that changes from game to game lives here.
-         "key" = the picture file name (without .png).
-         "heard" = extra spellings the microphone may write down for a child's voice. */
       Kinder.start({
         imgPath: "../images/",
-        heading: "くだものを おぼえよう！",
-        topicJp: "くだもの",
-        speakPrompt: "What's this?",
+        heading: "やさいを おぼえよう！",
+        topicJp: "やさい",
         items: [
-          { word: "apple", key: "apple", heard: ["a pull", "appel"] },
-          { word: "orange", key: "orange3", heard: ["oringe"] },
-          {
-            word: "strawberry",
-            key: "strawberry",
-            heard: ["strawbery", "straw berry"],
-          },
-          {
-            word: "banana",
-            key: "banana",
-            heard: ["bananas", "bunana", "ba nana"],
-          },
-          { word: "grapes", key: "grape", heard: ["grape"] },
-          { word: "peach", key: "peach", heard: ["each", "pitch"] },
+          { word: "tomato", key: "tomato" },
+          { word: "potato", key: "potato" },
+          { word: "carrot", key: "carrot" },
+          { word: "onion", key: "onion" },
+          { word: "cucumber", key: "cucumber" },
+          { word: "lettuce", key: "lettuce" },
         ],
-        rounds: ["listen", "yesno", { type: "speak", prompt: "What's this?" }],
+        rounds: ["listen", "yesno", "memory"],
       });
     </script>
   </body>

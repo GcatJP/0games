@@ -1683,4 +1683,22 @@ p.jp {
   color: #ffd23f;
   font-family: var(--font-chalk);
   font-size: 1.8rem;
+}/* make pictures always fit fully inside their boxes */
+.mem-face img,
+.quiz-icon.k-quiz img,
+.opt-btn.k-pic img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  min-width: 0;
+  min-height: 0;
+}
+.mem-face,
+.quiz-icon.k-quiz,
+.opt-btn.k-pic {
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
 }
