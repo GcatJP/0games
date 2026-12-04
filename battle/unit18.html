@@ -1497,6 +1497,74 @@
           transform: translateY(110vh) rotate(540deg);
         }
       }
+      .mem-row {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        margin: 8px 0 10px;
+      }
+      .mem-card {
+        width: clamp(120px, 38vw, 160px);
+        height: clamp(130px, 40vw, 170px);
+        perspective: 800px;
+        cursor: pointer;
+      }
+      .mem-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.5s;
+        transform-style: preserve-3d;
+      }
+      .mem-card.hidden .mem-inner {
+        transform: rotateY(180deg);
+      }
+      .mem-face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        border: 4px solid #333;
+        border-radius: 16px;
+        background: #efe3ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+      }
+      .mem-face img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+      .mem-face .cat-emoji {
+        font-size: 3.6rem;
+      }
+      .mem-back {
+        transform: rotateY(180deg);
+        background: var(--bg3);
+        color: #fff;
+        font-size: 3.4rem;
+      }
+      .mem-card.correct .mem-face {
+        box-shadow: 0 0 0 6px var(--correct);
+      }
+      .mem-card.wrong .mem-face {
+        box-shadow: 0 0 0 6px var(--wrong);
+      }
+      .mem-timer {
+        text-align: center;
+        font-family: var(--font-chalk);
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--heading);
+        min-height: 1.6em;
+      }
+      .demo-tile.mem-demo-back {
+        background: var(--bg3);
+        color: #fff;
+        font-size: 1.8rem;
+      }
     </style>
   </head>
   <body>
@@ -1511,7 +1579,7 @@
    Unit 18 - Halloween boss-battle engine (all scripts inline)
    Round types:  "listen"  hear a word, tap 1 of 4 pictures
                  "yesno"   1 picture + a spoken word, green Yes / red No
-                 "speak"   "What's this?" - the child says the answer
+                                 "memory"  see 2 pictures for 4 seconds, they flip, hear a word, tap the matching card
    ============================================================ */
       const Kinder = (() => {
         const DEFAULTS = {
@@ -1574,6 +1642,18 @@
             ],
             say: "えと おとは おなじ？ おなじ なら みどりの イエス。 ちがう なら あかい ノー。",
           },
+          memory: {
+            icon: "🃏",
+            short: "おぼえて えらぶ",
+            title: "🃏 Remember!",
+            lines: [
+              "ふたつの えを よく みてね！",
+              "カードが うらがえしに なるよ。",
+              "おとを きいて、おなじ カードを タップ！",
+              "ちがうと モンスターが こうげき！",
+            ],
+            say: "ふたつの えを よく みてね。 カードが うらがえしに なるよ。 おとを きいて、おなじ カードを タップ！ ちがうと モンスターが こうげき！",
+          },
           speak: {
             icon: "🎤",
             short: "はなす",
@@ -1612,7 +1692,11 @@
             .replace(/>/g, "&gt;");
 
         const rounds = () =>
-          cfg.rounds.map((r) => (typeof r === "string" ? { type: r } : r));
+          cfg.rounds.map((r) => {
+            const t = typeof r === "string" ? r : r.type;
+            if (t === "speak" || t === "memory") return { type: "memory" };
+            return typeof r === "string" ? { type: r } : r;
+          });
 
         function roundInfo(rd) {
           const base = ROUND_BASE[rd.type] || ROUND_BASE.listen;
@@ -2256,6 +2340,16 @@
           <div class="demo-btn no">No! ✕</div>
         </div>
       </div>`;
+          if (type === "memory") {
+            const b = its[1] || a;
+            return `<div class="demo">
+        <div class="demo-tile">${pic(a)}</div>
+        <div class="demo-tile">${pic(b)}</div>
+        <div class="demo-arrow">➜</div>
+        <div class="demo-tile mem-demo-back">❓</div>
+        <div class="demo-tile mem-demo-back pick">❓<span class="demo-hand">👆</span></div>
+      </div>`;
+          }
           if (type === "speak")
             return `<div class="demo">
         <div class="demo-tile big">${pic(a)}</div>
@@ -2416,6 +2510,15 @@
               asked: isYes || !others.length ? item : pick(others),
             };
           }
+          if (rd.type === "memory") {
+            const other = pick(others.length ? others : items);
+            return {
+              type: "memory",
+              item,
+              other,
+              cards: shuffle([item, other]),
+            };
+          }
           return { type: "speak", item, prompt: rd.prompt || cfg.speakPrompt };
         }
 
@@ -2428,6 +2531,19 @@
         }
 
         function questionHtml(q) {
+          if (q.type === "memory")
+            return `
+        <p class="question-jp spaced" id="memMsg">👀 カードを よく みてね！</p>
+        <div class="mem-timer" id="memTimer"></div>
+        <div class="mem-row">
+          ${q.cards
+            .map(
+              (c, i) =>
+                `<div class="mem-card" data-i="${i}"><div class="mem-inner"><div class="mem-face mem-front">${pic(c)}</div><div class="mem-face mem-back">❓</div></div></div>`,
+            )
+            .join("")}
+        </div>
+        <div id="memBox"></div>`;
           if (q.type === "listen")
             return `
         <p class="question-jp spaced">おとを きいて、えを タップ！</p>
@@ -2476,6 +2592,8 @@
           panel.querySelectorAll(".speak-btn").forEach((b) => {
             b.onclick = () => speakText(b.dataset.say);
           });
+          q.ready = false;
+          if (q.type === "memory") return startMemory(q);
           if (q.type === "speak") wireSpeak(q);
           else
             panel
@@ -2491,7 +2609,69 @@
             if (state.q === q) speakText(auto);
           }, 300);
         }
+        function startMemory(q) {
+          const cards = [...document.querySelectorAll(".mem-card")];
+          const timerEl = $("memTimer");
+          const msg = $("memMsg");
+          let left = 4;
+          const tick = () => {
+            if (state.q !== q) return;
+            if (left > 0) {
+              timerEl.textContent = "⏳ " + left;
+              left--;
+              setTimeout(tick, 1000);
+              return;
+            }
+            timerEl.textContent = "";
+            cards.forEach((c) => c.classList.add("hidden"));
+            setTimeout(() => {
+              if (state.q !== q) return;
+              msg.textContent = "おとを きいて、おなじ カードを タップ！";
+              $("memBox").innerHTML =
+                `<button class="speak-btn big" id="memSay" aria-label="Listen">🔊</button>`;
+              $("memSay").onclick = () => speakText(q.item.word);
+              cards.forEach((c) => (c.onclick = () => onMemPick(c, q)));
+              q.ready = true;
+              speakText(q.item.word);
+            }, 700);
+          };
+          setTimeout(tick, 400);
+        }
 
+        function onMemPick(card, q) {
+          if (q.done || !q.ready || state.q !== q) return;
+          q.done = true;
+          const cards = [...document.querySelectorAll(".mem-card")];
+          cards.forEach((c) => (c.onclick = null));
+          const chosen = q.cards[Number(card.dataset.i)];
+
+          if (chosen === q.item) {
+            card.classList.remove("hidden");
+            card.classList.add("correct");
+            return hit();
+          }
+
+          /* wrong card flips to show the first monster, which attacks */
+          card.querySelector(".mem-front").innerHTML = monImgTag(1);
+          card.classList.remove("hidden");
+          card.classList.add("wrong");
+          if (miss()) return;
+          setFb("ざんねん…！", "bad");
+          setTimeout(() => {
+            if (state.q !== q) return;
+            const right = cards.find(
+              (c) => q.cards[Number(c.dataset.i)] === q.item,
+            );
+            if (right) {
+              right.classList.remove("hidden");
+              right.classList.add("correct");
+            }
+            speakText(q.item.word);
+            $("memBox").innerHTML =
+              `<div class="btn-row" style="margin-top:6px;"><button class="btn btn-primary btn-big" id="memNext">つぎへ ▶</button></div>`;
+            $("memNext").onclick = () => nextQuestion();
+          }, 900);
+        }
         function onAnswer(btn, q) {
           if (q.done) return;
           q.done = true;
@@ -2823,7 +3003,7 @@
             heard: ["pumpkins", "pump kin", "punkin", "pampkin"],
           },
         ],
-        rounds: ["listen", "yesno", { type: "speak", prompt: "What's this?" }],
+        rounds: ["listen", "yesno", "memory"],
       });
     </script>
   </body>

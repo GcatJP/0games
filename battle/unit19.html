@@ -1129,6 +1129,73 @@
           transform: translateY(110vh) rotate(540deg);
         }
       }
+      .mem-row {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        margin: 8px 0 10px;
+      }
+      .mem-card {
+        width: clamp(120px, 38vw, 160px);
+        height: clamp(130px, 40vw, 170px);
+        perspective: 800px;
+        cursor: pointer;
+      }
+      .mem-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.5s;
+        transform-style: preserve-3d;
+      }
+      .mem-card.hidden .mem-inner {
+        transform: rotateY(180deg);
+      }
+      .mem-face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        border: 4px solid #333;
+        border-radius: 16px;
+        background: #eaf6f4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+      }
+      .mem-face img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+      .mem-face .emo {
+        font-size: 3.6rem;
+      }
+      .mem-back {
+        transform: rotateY(180deg);
+        background: var(--red);
+        color: #fff;
+        font-size: 3.4rem;
+      }
+      .mem-card.correct .mem-face {
+        box-shadow: 0 0 0 6px var(--grn);
+      }
+      .mem-card.wrong .mem-face {
+        box-shadow: 0 0 0 6px var(--red);
+      }
+      .mem-timer {
+        text-align: center;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--red);
+        min-height: 1.6em;
+      }
+      .dt.mdb {
+        background: var(--red);
+        color: #fff;
+        font-size: 1.8rem;
+      }
     </style>
   </head>
   <body>
@@ -1177,7 +1244,12 @@
           { w: "star", k: "star", e: "⭐", h: ["stars", "start"] },
         ],
         monPrefix: "1snow", // images/1snow1.png ... 1snow4.png (4 = defeated)
-        bosses: ["Grumpy Troll", "Naughty Goblin", "Frozen Dragon", "K.O.!"],
+        bosses: [
+          "Snowman Monster",
+          "Snowman Monster",
+          "Snowman Monster",
+          "K.O.!",
+        ],
       };
       var ROUNDS = [
         {
@@ -1200,18 +1272,19 @@
           ],
           say: "えと おとは おなじ？ おなじ なら みどりの イエス。 ちがう なら あかい ノー。",
         },
+
         {
-          t: "speak",
-          icon: "🎤",
-          short: "はなす",
-          title: "🎤 Speak!",
+          t: "memory",
+          icon: "🃏",
+          short: "おぼえて えらぶ",
+          title: "🃏 Remember!",
           lines: [
-            '<span class="en">What is it?</span> と きかれるよ。',
-            "えいごで こたえてね！",
-            "マイクを おして はなそう！",
+            "ふたつの えを よく みてね！",
+            "カードが うらがえしに なるよ。",
+            "おとを きいて、おなじ カードを タップ！",
+            "ちがうと モンスターが こうげき！",
           ],
-          say: "えいごで こたえてね。 マイクを おして はなそう！",
-          note: "Teacher note: the mic needs HTTPS and Chrome / Safari. If it is not available the game switches to a 'say it, then tap ✔' button. Add ?mic=off to the address to always use the tap button.",
+          say: "ふたつの えを よく みてね。 カードが うらがえしに なるよ。 おとを きいて、おなじ カードを タップ！ ちがうと モンスターが こうげき！",
         },
       ];
       var HITW = ["POW!", "BAM!", "WHAM!", "ZAP!", "BOOM!", "SMASH!"];
@@ -1939,16 +2012,20 @@
             pic(a) +
             '</div><div class="de">🔊</div><div class="dyn"><div class="db y">Yes! ○<span class="hand">👆</span></div><div class="db n">No! ✕</div></div></div>'
           );
-        if (t === "speak")
+        if (t === "memory") {
+          var b = its[1] || a;
           return (
-            '<div class="demo"><div class="dt lg">' +
+            '<div class="demo"><div class="dt">' +
             pic(a) +
-            '</div><div class="dc"><div class="bub">' +
-            CFG.speakPrompt +
-            '</div><div class="de">🎤</div><div class="bub me">' +
-            esc(a.w) +
-            "!</div></div></div>"
+            "</div>" +
+            '<div class="dt">' +
+            pic(b) +
+            "</div>" +
+            '<div style="font-size:2rem;color:var(--red)">➜</div>' +
+            '<div class="dt mdb">❓</div>' +
+            '<div class="dt mdb pk">❓<span class="hand">👆</span></div></div>'
           );
+        }
         return (
           '<div class="demo"><div class="de">🔊</div><div style="font-size:2rem;color:var(--red)">➜</div><div class="dg">' +
           its
@@ -2106,7 +2183,13 @@
             asked: yes ? it : pick(others),
           };
         }
-        return { t: "speak", it: it };
+        var other = pick(others);
+        return {
+          t: "memory",
+          it: it,
+          other: other,
+          cards: shuffle([it, other]),
+        };
       }
       function speakArea() {
         return S.mic === "mic"
@@ -2114,6 +2197,26 @@
           : '<p class="qj">えいごで いってから、ボタンを おしてね！</p><button class="btn big" id="said">いえた！ ✔</button>';
       }
       function qHtml(q) {
+        if (q.t === "memory")
+          return (
+            '<p class="qj" id="memMsg">👀 カードを よく みてね！</p>' +
+            '<div class="mem-timer" id="memTimer"></div>' +
+            '<div class="mem-row">' +
+            q.cards
+              .map(function (c, i) {
+                return (
+                  '<div class="mem-card" data-i="' +
+                  i +
+                  '"><div class="mem-inner">' +
+                  '<div class="mem-face mem-front">' +
+                  pic(c) +
+                  "</div>" +
+                  '<div class="mem-face mem-back">❓</div></div></div>'
+                );
+              })
+              .join("") +
+            '</div><div id="memBox"></div>'
+          );
         if (q.t === "listen")
           return (
             '<p class="qj">おとを きいて、えを タップ！</p><button class="sp" data-say="' +
@@ -2178,6 +2281,7 @@
             say(b.dataset.say);
           };
         });
+        if (q.t === "memory") return startMemory(q);
         if (q.t === "speak") wireSpeak(q);
         else
           [].forEach.call(p.querySelectorAll(".opt"), function (b) {
@@ -2217,6 +2321,78 @@
         ok.onclick = function () {
           nextQ();
         };
+      }
+      function startMemory(q) {
+        var cards = [].slice.call(document.querySelectorAll(".mem-card")),
+          timerEl = $("memTimer"),
+          msg = $("memMsg"),
+          left = 4;
+        function tick() {
+          if (S.q !== q) return;
+          if (left > 0) {
+            timerEl.textContent = "⏳ " + left;
+            left--;
+            setTimeout(tick, 1000);
+            return;
+          }
+          timerEl.textContent = "";
+          cards.forEach(function (c) {
+            c.classList.add("hidden");
+          });
+          setTimeout(function () {
+            if (S.q !== q) return;
+            msg.textContent = "おとを きいて、おなじ カードを タップ！";
+            $("memBox").innerHTML =
+              '<button class="sp" id="memSay" aria-label="Listen">🔊</button>';
+            $("memSay").onclick = function () {
+              say(q.it.w);
+            };
+            cards.forEach(function (c) {
+              c.onclick = function () {
+                onMemPick(c, q);
+              };
+            });
+            q.ready = true;
+            say(q.it.w);
+          }, 700);
+        }
+        setTimeout(tick, 400);
+      }
+      function onMemPick(card, q) {
+        if (q.done || !q.ready || S.q !== q) return;
+        q.done = true;
+        var cards = [].slice.call(document.querySelectorAll(".mem-card"));
+        cards.forEach(function (c) {
+          c.onclick = null;
+        });
+        var chosen = q.cards[Number(card.dataset.i)];
+        if (chosen === q.it) {
+          card.classList.remove("hidden");
+          card.classList.add("correct");
+          return hit();
+        }
+        /* wrong card flips to show the first monster, which attacks */
+        card.querySelector(".mem-front").innerHTML = monImg(1, "");
+        card.classList.remove("hidden");
+        card.classList.add("wrong");
+        if (miss()) return;
+        setFb("ざんねん…！", "bad");
+        setTimeout(function () {
+          if (S.q !== q) return;
+          var right = cards.filter(function (c) {
+            return q.cards[Number(c.dataset.i)] === q.it;
+          })[0];
+          if (right) {
+            right.classList.remove("hidden");
+            right.classList.add("correct");
+          }
+          say(q.it.w);
+          $("memBox").innerHTML =
+            '<button class="btn big" id="memNext">つぎへ ▶</button>';
+          $("memNext").onclick = function () {
+            nextQ();
+          };
+        }, 900);
       }
       function wireSpeak(q) {
         if ($("micb"))
